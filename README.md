@@ -1,0 +1,81 @@
+# everyone producer
+
+Independent musicians waste time opening YouTube beats one by one to check whether they fit their idea. The smallest version is one screen that searches candidate beats and filters them by artist/type, BPM, key, instrument, and creator-stated usage terms.
+
+让每个独立音乐人，都能拥有与制作人一起寻找声音的体验。
+
+## What works
+
+- Black/red responsive interface with readable Chinese text and keyboard-accessible controls.
+- YouTube Data API search and video-detail retrieval through a server-only route.
+- Title/description extraction for BPM, key, instrument, and conservative license categorization, with original evidence.
+- Filtering, BPM sorting, YouTube embedded playback, browser-local favorites and searchable personal tags.
+- Explicit fictional demo collection for use without an API key. Demo tracks have no audio and are never presented as real results.
+
+## Prerequisites
+
+Node.js 22.13+ (a recent Node 22 release is recommended), npm, and a browser. For live search: a Google Cloud project with YouTube Data API v3 enabled and a restricted API key. No API key is needed for demo mode. No LLM is used inside this MVP.
+
+## Run locally without a container
+
+```sh
+npm ci
+npm run dev -- --host 127.0.0.1 --port 5173
+```
+
+Open http://127.0.0.1:5173. If dependencies need repair, the bundled installer is `npm run install:ci`.
+
+To enable live search, copy the example file to `.dev.vars` and set your own key locally:
+
+```sh
+cp .env.example .dev.vars
+```
+
+Restart the development server. Do not commit `.dev.vars` or paste real keys into source files. The backend reads `YOUTUBE_API_KEY` from the Cloudflare Worker environment. On Sites hosting, configure this as a secret runtime environment variable and deploy again. The key is never sent to the browser.
+
+## Build and production preview
+
+```sh
+npm run build
+npm start
+```
+
+Use the local URL printed by Wrangler. The optional Containerfile is not included in this MVP; use the commands above. Public hosting is not required by the assignment; the Sites preview is owner-private by default.
+
+## Example
+
+In **演示曲库**, enter `Travis Scott`, set BPM to `130`–`145`, select `F# minor` and `Synth`, then click **寻找我的 Beat**. The fictional `AFTER HOURS` card is the only match. Open it to inspect the example licensing text, save it, and use **我的收藏** to add a tag such as `练习`.
+
+For real data, switch to **YouTube**, enter a reference artist/type, and search. The backend retrieves at most 50 candidates per request, reads their full descriptions, then the client applies metadata filters. A narrow filter can produce zero results even when other matching videos exist elsewhere on YouTube. Only press search to issue a request; changing a field does not consume quota.
+
+## Settings and limitations
+
+| Setting | Default | Purpose |
+| --- | --- | --- |
+| `YOUTUBE_API_KEY` | unset | Server-only credential; live search returns a clear setup message when missing |
+| Source | Demo | Fictional, labeled sample collection |
+| Filters | Unrestricted | Artist/type, 30–300 BPM input range, key, instrument, license, complete metadata |
+| Storage | Current browser | Favorites and personal tags in localStorage; no accounts or cross-device sync |
+
+The tool does not download audio, detect pitch/tempo from audio, guarantee suitability, or grant music rights. Instrument labels are textual matches. Key spellings are normalized, but enharmonic equivalents are not yet merged. BPM filtering uses the stated number, without half/double-time conversion. License labels reflect detectable English statements; unsupported wording, ambiguous claims, and missing data can remain unknown. A `[FREE]` title alone is never treated as commercial permission. Read the original description and linked producer terms before releasing music.
+
+YouTube API key errors, exhausted quota, timeouts, unavailable videos, and missing metadata have explicit UI states. Embedded playback may be unavailable for individual videos; use the original YouTube link. UI fonts fall back to system sans-serif if Google Fonts cannot load.
+
+## Verify
+
+```sh
+npm test
+npm run typecheck
+npm run build
+```
+
+See `docs/TESTING.md` for manual scenarios and verification limits. Core code: `app/page.tsx` (UI), `app/globals.css` (design), `app/api/search/route.ts` (server API), `lib/beats.ts` (extraction and filtering).
+
+## HW6 submission workflow
+
+This local project is the implementation, not a completed Blackboard submission. Create your own accessible GitHub repository. Keep feature work on branches, review pull requests, and merge them into `main`; deployment history alone is not the assignment's required GitHub PR history. Do not invent retroactive review or tester evidence.
+
+1. Submit repository URL plus README, SPEC and AGENTS at checkpoints 1–2 (Dec 2, before class).
+2. At checkpoint 1, record the actual coding agent and model shown in your app and one planning prompt. See `docs/PLANNING.md`.
+3. Follow this README from a fresh clone, then have another person use it. Record their actual feedback in a GitHub issue and fix it in a PR, or explain why no change is appropriate (Dec 4).
+4. Capture a real screenshot/recording and prepare the 2-minute presentation (Dec 9). See `docs/PRESENTATION.md`.

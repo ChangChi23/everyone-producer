@@ -1,0 +1,31 @@
+# Verification record — 2026-11-20
+
+## Passed
+
+- `npm test`: 8 tests covering BPM/key/instrument extraction, missing metadata, conditional commercial evidence, conflicting statements, negated free claims, explicit both-use claims, key normalization, and combined filtering.
+- `npm run typecheck`: no TypeScript errors.
+- Production build through the Sites build helper: completed successfully, including `/` and `/api/search`.
+- Local page returned HTTP 200.
+- Browser: artist Travis Scott + BPM 130–145 + key F# minor + Synth returned exactly AFTER HOURS.
+- Browser: saved AFTER HOURS, added tag `练习`, reloaded, and verified the favorite and tag were restored. Searching for an unrelated tag produced zero results.
+- Browser: YouTube mode with Drake and no configured key displayed the explicit missing-key message rather than fake results.
+- Browser: detail dialog displayed fictional-data notice and original license evidence; close control worked.
+- Responsive DOM checks: actual viewport widths 390, 960 and 1440 matched document scroll width; card grids had 1, 2 and 3 columns respectively. Default-width screenshot visually inspected. The browser viewport override produced cropped screenshots at wider sizes, so wide-layout verification relies on DOM geometry plus the visible rendered section, not a complete wide screenshot.
+
+## Not yet verified / still required
+
+- Live end-to-end YouTube search and playback with a real user-provided API key. The code path is implemented but no key has been supplied.
+- Google API quota-exhaustion/network-failure behavior against the real service.
+- A fresh clone on another person's computer.
+- Outside-human feedback, GitHub issue, and the corresponding PR or reasoned response. Agent browser QA does not replace the assignment's outside tester.
+- Complete keyboard/screen-reader accessibility audit (semantic controls, native dialogs and visible focus styles are implemented).
+
+## Manual tester script
+
+1. Follow README setup from a clean clone.
+2. Use the documented demo filter example and verify one result.
+3. Try a combination with no results, then reset.
+4. Open a result and explain what its usage label means by reading the evidence.
+5. Save a result, add a personal tag, reload, and search for that tag.
+6. If a real key is configured, switch to YouTube and try an artist you know. Confirm results link to the same YouTube videos and inspect missing metadata.
+7. Record what confused you or did not work in an actual GitHub issue. Include expected and observed behavior; do not include keys.
