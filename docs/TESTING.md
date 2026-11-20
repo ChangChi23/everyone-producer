@@ -12,6 +12,8 @@
 - Browser: detail dialog displayed fictional-data notice and original license evidence; close control worked.
 - Responsive DOM checks: actual viewport widths 390, 960 and 1440 matched document scroll width; card grids had 1, 2 and 3 columns respectively. Default-width screenshot visually inspected. The browser viewport override produced cropped screenshots at wider sizes, so wide-layout verification relies on DOM geometry plus the visible rendered section, not a complete wide screenshot.
 
+- Fixed an observed hydration warning by rounding decorative waveform heights consistently to two decimal places.
+
 ## Not yet verified / still required
 
 - Live end-to-end YouTube search and playback with a real user-provided API key. The code path is implemented but no key has been supplied.
