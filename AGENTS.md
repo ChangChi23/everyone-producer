@@ -8,7 +8,7 @@
 - Preserve unknown metadata. FREE in a title is not commercial permission. Show the original evidence and source.
 - Do not download or rehost YouTube audio. Use official API metadata and embedded playback/original links.
 - Black/red cyberpunk visuals; readable body text, sufficient contrast, keyboard focus, responsive layouts and reduced-motion support.
-- Keep structured filters as the first version. An LLM is not required. If later added, configure its endpoint through MODEL_URL and document defaults.
+- User expanded the scope: implement natural-language planning plus public YouTube clip analysis via Google Gemini official URL input. Keep structured filters as an optional refinement. MODEL_URL and GEMINI_MODEL must be configurable and documented; never send keys to a client-provided endpoint. Do not claim to hear audio from metadata, and never analyze fictional demo tracks.
 - Test extraction, licensing conflicts, filtering, and meaningful error cases. Run typecheck and production build after functional edits.
 - For academic GitHub work, create a branch and PR rather than directly committing features to main. Sites publishing infrastructure may keep its separate source history; do not misrepresent that as a reviewed academic PR.
 - Record actual tests and limitations in docs/TESTING.md. Leave outside-user feedback pending until it is real.

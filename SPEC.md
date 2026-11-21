@@ -4,10 +4,12 @@
 Independent rappers and musicians often search YouTube by artist/type, then repeatedly open videos to inspect BPM, key and license wording. They should be able to express constraints first.
 
 ## One-screen workflow
-Choose demo or YouTube → enter artist/type and optional filters → search → compare metadata and creator-stated usage → listen on YouTube → save and label useful results.
+Describe an idea → review AI creative brief → choose a YouTube search direction → inspect metadata and usage → listen → optionally request a 30–90 second Gemini video/audio analysis → revise the idea or save results. Manual structured filtering remains available.
 
 ## In scope
 - Chinese interface, English music terminology, black/red cyberpunk-inspired design, readable typography and responsive layout.
+- Gemini natural-language brief generation and bounded follow-up context; a labeled canned demo remains available without keys.
+- Official Gemini public YouTube URL input, clipped 30/60/90-second analysis, original-video timestamps and evidence-linked suggestions. No application-side media download.
 - Artist/type keyword search through YouTube Data API v3; up to 50 candidates per request.
 - Server-side metadata extraction from title and full description, preserving unknowns and licensing evidence.
 - BPM range, exact normalized key, instrument keyword, license category, and complete-metadata filters.
@@ -17,10 +19,10 @@ Choose demo or YouTube → enter artist/type and optional filters → search →
 - Error handling for missing key, malformed input, network/API failure, and empty results.
 
 ## Out of scope
-Audio downloads, automatic audio analysis, all-platform crawling, exhaustive YouTube search, rights verification, payment, login, cloud favorites, natural-language AI conversation and LLM-generated recommendations. The producer-like conversation experience is the product vision; the MVP implements editable structured preferences first.
+Audio downloads, automatic audio analysis, all-platform crawling, exhaustive YouTube search, rights verification, payment, login, cloud favorites, long-term behavioral recommendations and autonomous mass video analysis. Suggestions are grounded in model-reported observations, not guaranteed music-production judgments.
 
 ## Stack and running
-TypeScript + React + Vinext, with a Cloudflare Worker route for YouTube requests. Sites hosting integration is retained. `npm ci && npm run dev -- --host 127.0.0.1 --port 5173`. Optional live credential: `YOUTUBE_API_KEY` in ignored `.dev.vars`; production uses a Sites secret.
+TypeScript + React + Vinext, with a Cloudflare Worker route for YouTube requests. Sites hosting integration is retained. `npm ci && npm run dev -- --host 127.0.0.1 --port 5173`. Optional live credentials: `YOUTUBE_API_KEY` for search and `GEMINI_API_KEY` for planning/listening; `GEMINI_MODEL` and `MODEL_URL` control the official provider configuration. Put keys in ignored `.dev.vars`; production uses a Sites secret.
 
 ## Acceptance criteria
 - Demo works without secrets; all fictional tracks are labeled.
@@ -32,3 +34,6 @@ TypeScript + React + Vinext, with a Cloudflare Worker route for YouTube requests
 - All principal controls can be operated by keyboard, and mobile layout does not overflow.
 - Missing key and bad BPM range produce useful messages, not crashes.
 - Another human can follow README and report feedback. This requirement remains pending until an actual tester participates.
+
+- Gemini requests require a key and never silently fall back to fabricated analysis. Invalid URLs, oversized inputs, impossible clip ranges and out-of-range timestamps are rejected.
+- Editing the analyzed URL, goal or interval hides stale analysis.

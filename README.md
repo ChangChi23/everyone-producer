@@ -1,11 +1,13 @@
 # everyone producer
 
-Independent musicians waste time opening YouTube beats one by one to check whether they fit their idea. The smallest version is one screen that searches candidate beats and filters them by artist/type, BPM, key, instrument, and creator-stated usage terms.
+Independent musicians waste time opening YouTube beats one by one to check whether they fit their idea. The current version is one creative workspace that turns a musical idea into YouTube searches, then requests evidence-based listening suggestions for a selected public video clip. Structured filters remain available.
 
 让每个独立音乐人，都能拥有与制作人一起寻找声音的体验。
 
-## What works
+## Implemented features (live credentials still required)
 
+- Natural-language creative brief, follow-up refinement, and up to two alternative search queries.
+- Public YouTube URL analysis through Gemini; select a 30/60/90-second clip, inspect timestamped observations, fit explanations and tentative creative suggestions. The application does not download, separate or store video/audio.
 - Black/red responsive interface with readable Chinese text and keyboard-accessible controls.
 - YouTube Data API search and video-detail retrieval through a server-only route.
 - Title/description extraction for BPM, key, instrument, and conservative license categorization, with original evidence.
@@ -14,7 +16,7 @@ Independent musicians waste time opening YouTube beats one by one to check wheth
 
 ## Prerequisites
 
-Node.js 22.13+ (a recent Node 22 release is recommended), npm, and a browser. For live search: a Google Cloud project with YouTube Data API v3 enabled and a restricted API key. No API key is needed for demo mode. No LLM is used inside this MVP.
+Node.js 22.13+ (a recent Node 22 release is recommended), npm, and a browser. For live search: a Google Cloud project with YouTube Data API v3 enabled and a restricted API key. No API key is needed for demo mode. Conversational planning and video understanding use Google Gemini via its documented Interactions API.
 
 ## Run locally without a container
 
@@ -52,12 +54,15 @@ For real data, switch to **YouTube**, enter a reference artist/type, and search.
 
 | Setting | Default | Purpose |
 | --- | --- | --- |
-| `YOUTUBE_API_KEY` | unset | Server-only credential; live search returns a clear setup message when missing |
+| `YOUTUBE_API_KEY` | unset | Server-only YouTube search credential |
+| `GEMINI_API_KEY` | unset | Server-only Gemini credential for planning and video analysis |
+| `GEMINI_MODEL` | `gemini-4-hydrogen` | Model supporting public YouTube video inputs and structured output; verify availability in your account |
+| `MODEL_URL` | `https://generativelanguage.googleapis.com/v1beta/interactions` | Google Interactions endpoint; only this official endpoint is accepted so credentials cannot be forwarded elsewhere |
 | Source | Demo | Fictional, labeled sample collection |
 | Filters | Unrestricted | Artist/type, 30–300 BPM input range, key, instrument, license, complete metadata |
 | Storage | Current browser | Favorites and personal tags in localStorage; no accounts or cross-device sync |
 
-The tool does not download audio, detect pitch/tempo from audio, guarantee suitability, or grant music rights. Instrument labels are textual matches. Key spellings are normalized, but enharmonic equivalents are not yet merged. BPM filtering uses the stated number, without half/double-time conversion. License labels reflect detectable English statements; unsupported wording, ambiguous claims, and missing data can remain unknown. A `[FREE]` title alone is never treated as commercial permission. Read the original description and linked producer terms before releasing music.
+The tool does not download audio, provide precise audio-derived pitch/tempo measurements, guarantee suitability, or grant music rights. Gemini can provide tentative listening observations for the requested clip; these never overwrite creator-stated metadata or usage terms. Instrument labels are textual matches. Key spellings are normalized, but enharmonic equivalents are not yet merged. BPM filtering uses the stated number, without half/double-time conversion. License labels reflect detectable English statements; unsupported wording, ambiguous claims, and missing data can remain unknown. A `[FREE]` title alone is never treated as commercial permission. Read the original description and linked producer terms before releasing music.
 
 YouTube API key errors, exhausted quota, timeouts, unavailable videos, and missing metadata have explicit UI states. Embedded playback may be unavailable for individual videos; use the original YouTube link. UI fonts fall back to system sans-serif if Google Fonts cannot load.
 
@@ -69,7 +74,7 @@ npm run typecheck
 npm run build
 ```
 
-See `docs/TESTING.md` for manual scenarios and verification limits. Core code: `app/page.tsx` (UI), `app/globals.css` (design), `app/api/search/route.ts` (server API), `lib/beats.ts` (extraction and filtering).
+See `docs/TESTING.md` for manual scenarios and verification limits. Core code: `components/producer-studio.tsx` (creative workspace), `lib/producer-service.ts` (model prompts), `lib/gemini.ts` (official Gemini HTTP client), `lib/producer-contract.ts` (validation), `app/page.tsx` (UI), `app/globals.css` (design), `app/api/search/route.ts` (server API), `lib/beats.ts` (extraction and filtering).
 
 ## HW6 submission workflow
 
@@ -79,3 +84,23 @@ This local project is the implementation, not a completed Blackboard submission.
 2. At checkpoint 1, record the actual coding agent and model shown in your app and one planning prompt. See `docs/PLANNING.md`.
 3. Follow this README from a fresh clone, then have another person use it. Record their actual feedback in a GitHub issue and fix it in a PR, or explain why no change is appropriate (Dec 4).
 4. Capture a real screenshot/recording and prepare the 2-minute presentation (Dec 9). See `docs/PRESENTATION.md`.
+
+## Creative conversation and direct URL analysis
+
+See `docs/AI-SETUP.md` for credential setup and verification. In the creative workspace:
+
+1. Describe a song idea in **聊创作**, click **理解我的想法**, review the interpretation and choose a search direction. Follow-up text revises the current brief. Up to eight bounded messages are submitted; the interface keeps recent context in page memory, not an account history.
+2. **体验演示流程** uses one clearly labeled, prewritten example. It is not a fallback pretending to understand arbitrary text.
+3. Choose **听音分析** on a real search result, or paste a public YouTube URL in **听这首 Beat**. This direct-link workflow does not need a YouTube Data API key, but it does need a Gemini key.
+4. Enter your creative goal and select an interval. Click **分析这段伴奏**. Only this explicit action requests model analysis. No background mass analysis or hidden autoplay occurs.
+5. Compare timestamps and suggestions against the visible YouTube player. Unavailable audio produces no listening conclusions. Client cancellation stops waiting but cannot guarantee provider billing cancellation.
+
+Requests send your creative text and, for analysis, a canonical public YouTube URL to Google Gemini. `store:false` disables stored Interactions history; Google's API terms still govern processing. The app never fetches media files, extracts audio, downloads videos, or uploads private files. Restrict this prototype to owner-private access while using your own API quotas. Before wider publication, add account-level quotas and review service terms.
+
+Official implementation references verified 2026-11-20:
+- https://aistudio.google.com/docs/video-understanding#youtube
+- https://aistudio.google.com/docs/video-understanding#clipping-intervals
+- https://aistudio.google.com/docs/structured-output
+- https://aistudio.google.com/docs/interactions-overview
+
+YouTube URL ingestion is a preview feature and may fail for particular videos or accounts. Model outputs are not calibrated measurements. Production end-to-end quality remains unverified until real credentials and representative beat links are supplied.

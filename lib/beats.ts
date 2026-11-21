@@ -39,6 +39,6 @@ export function parseMetadata(title: string, description: string) {
 export function filterBeats(beats:Beat[], f:Filters) {
  return beats.filter(b=>{
  const text=`${b.title} ${b.artist} ${b.description}`.toLowerCase();
- return (!f.artist||f.artist.toLowerCase().split(/\s+/).every(w=>text.includes(w)))&&(!f.min||(b.bpm!==null&&b.bpm>=Number(f.min)))&&(!f.max||(b.bpm!==null&&b.bpm<=Number(f.max)))&&(!f.key||b.key===f.key)&&(!f.instrument||b.instruments.includes(f.instrument))&&(!f.license||b.license===f.license)&&(!f.complete||(b.bpm!==null&&b.key!==null));
+ return (!f.artist||f.artist.toLowerCase().split(/\s+/).every(w=>text.includes(w)))&&(!f.min||(b.bpm!==null&&b.bpm>=Number(f.min)))&&(!f.max||(b.bpm!==null&&b.bpm<=Number(f.max)))&&(!f.key||b.key===f.key)&&(!f.instrument||b.instruments.includes(f.instrument))&&(!f.license||b.license===f.license||(f.license==='commercial'&&b.license==='free'))&&(!f.complete||(b.bpm!==null&&b.key!==null));
  });
 }

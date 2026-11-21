@@ -31,3 +31,17 @@
 5. Save a result, add a personal tag, reload, and search for that tag.
 6. If a real key is configured, switch to YouTube and try an artist you know. Confirm results link to the same YouTube videos and inspect missing metadata.
 7. Record what confused you or did not work in an actual GitHub issue. Include expected and observed behavior; do not include keys.
+
+## Creative conversation and YouTube URL analysis update
+
+Implemented and tested 2026-11-20:
+
+- Core test suite expanded to 19 tests. New tests mock the provider HTTP response; they do NOT establish that Gemini has actually heard any music.
+- Mocked service tests verify the official Gemini endpoint, canonical YouTube URL, bounded clip processing, JSON schema validation, current conversation feedback, exclusion of thought/internal steps, key secrecy, missing-key behavior, rejected URLs, rejected timestamp claims, audio-unavailable behavior, quota errors and oversized/cross-origin input rejection.
+- TypeScript validation passes after adding the environment bindings.
+- Browser: unconfigured service badges; creative input submits to a clear missing-Gemini-key message.
+- Browser: the explicitly labeled preset demo produces a brief and searches the demo collection for one Drake match.
+- Browser: non-YouTube URL is rejected; a public URL from Google's documentation embeds the correct official YouTube player. Analysis with no key returns a clear setup message and produces no invented listening observations.
+- Browser: switching between conversation and listening retains edited listening inputs; hidden mode contains zero iframes, preventing hidden background playback.
+- Browser: default 505px layout has no horizontal overflow; new UI visually inspected and screenshot saved at `docs/creative-studio.jpg`. Browser console reported no errors in the final inspected state.
+- Real Gemini planning, public-video ingestion, audio quality, response latency, model availability, real error conditions and billable usage remain UNVERIFIED because no credentials have been supplied. No real music was analyzed during these checks. Both key configuration badges describe setup presence, not provider validation.

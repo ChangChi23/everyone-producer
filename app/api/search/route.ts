@@ -1,14 +1,15 @@
 import { env } from 'cloudflare:workers';
+import { configured } from '../../../lib/gemini';
 import { parseMetadata } from '../../../lib/beats';
 export async function GET(request: Request) {
  const url = new URL(request.url); const q=(url.searchParams.get('q')||'').trim();
  const headers={'Cache-Control':'no-store'};
  if(q.length<2||q.length>160)return Response.json({error:'请输入 2–160 个字符的参考歌手或关键词。'},{status:400,headers});
  const apiKey=(env as unknown as Record<string,string>).YOUTUBE_API_KEY;
- if(!apiKey)return Response.json({error:'YouTube 实时搜索尚未配置 API key。你可以先使用演示曲库体验筛选。',code:'NOT_CONFIGURED'},{status:503,headers});
+ if(!configured(apiKey))return Response.json({error:'YouTube 实时搜索尚未配置 API key。你可以先使用演示曲库体验筛选。',code:'NOT_CONFIGURED'},{status:503,headers});
  try {
   const search=new URL('https://www.googleapis.com/youtube/v3/search');
-  search.search=new URLSearchParams({key:apiKey,part:'snippet',type:'video',q:q+' type beat',maxResults:'50',videoEmbeddable:'true'}).toString();
+  search.search=new URLSearchParams({key:apiKey,part:'snippet',type:'video',q:/\btype beat\b/i.test(q)?q:q+' type beat',maxResults:'50',videoEmbeddable:'true'}).toString();
   const result=await fetch(search,{signal:AbortSignal.timeout(12000)});
   if(!result.ok)return Response.json({error:result.status===403?'YouTube 暂时拒绝请求，请检查 API key、接口启用状态或当日配额。':'YouTube 搜索暂时不可用，请稍后重试。'},{status:502,headers});
   const data=await result.json() as {items?:{id:{videoId:string}}[]};
