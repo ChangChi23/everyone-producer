@@ -18,7 +18,7 @@
 
 - Live end-to-end YouTube search and playback with a real user-provided API key. The code path is implemented but no key has been supplied.
 - Google API quota-exhaustion/network-failure behavior against the real service.
-- A fresh clone on another person's computer.
+- A fresh-clone run on another person's computer (a separate clean clone on the development computer passed on December 2; see below).
 - Outside-human feedback, GitHub issue, and the corresponding PR or reasoned response. Agent browser QA does not replace the assignment's outside tester.
 - Complete keyboard/screen-reader accessibility audit (semantic controls, native dialogs and visible focus styles are implemented).
 
@@ -45,3 +45,19 @@ Implemented and tested 2026-11-20:
 - Browser: switching between conversation and listening retains edited listening inputs; hidden mode contains zero iframes, preventing hidden background playback.
 - Browser: default 505px layout has no horizontal overflow; new UI visually inspected and screenshot saved at `docs/creative-studio.jpg`. Browser console reported no errors in the final inspected state.
 - Real Gemini planning, public-video ingestion, audio quality, response latency, model availability, real error conditions and billable usage remain UNVERIFIED because no credentials have been supplied. No real music was analyzed during these checks. Both key configuration badges describe setup presence, not provider validation.
+
+## Checkpoint preparation — 2026-12-02
+
+Verified from a new independent local clone of commit `d0aa0a4` (same source pushed to the GitHub checkpoint branch), without node_modules, local keys or checkout-local runtime settings:
+
+- `npm ci`: installed 688 packages successfully.
+- `npm test`: all 19 tests passed.
+- `npm run typecheck`: passed.
+- `npm run build`: completed all five build stages and emitted the page and API routes.
+- `npm run dev -- --host 127.0.0.1 --port 5173`: started successfully; home returned 200 and contained the product name and creative workspace.
+- `npm start`: built Worker preview started at port 8787; home returned 200.
+- Both servers returned 200 from `/api/producer/status`, with both credential flags false.
+- Both servers returned 503 plus an explicit GEMINI_API_KEY setup message for a valid creative-plan request without a key. No fabricated model answer appeared.
+- Checked tracked files for common credential patterns and verified no real .env/.dev.vars files were tracked; no matches were found. Pattern scanning is not a guarantee against every kind of secret.
+
+This is a clean-clone reproducibility check, not an outside-human test. Live provider verification, genuine outside feedback and Blackboard submission remain pending. Only documentation changed after this check; application code and dependency inputs are unchanged.

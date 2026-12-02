@@ -28,6 +28,8 @@ The repository contains TypeScript/React application code, server-side API route
 
 The initial development history came from Sites. The checkpoint-preparation changes are submitted through a real feature branch and PR; the earlier commits are not represented as reviewed PRs.
 
+Verified on December 2 from a separate clean clone: dependency installation, 19 tests, typecheck, production build, development startup, production-preview startup, and clear missing-key responses all passed.
+
 Current limitation: YouTube and Gemini integration code exists, but a successful real-key end-to-end run is not yet recorded. Do not claim that a real beat has been analyzed. See docs/TESTING.md for verification evidence.
 
 ## Later checkpoints — not completed by this draft
