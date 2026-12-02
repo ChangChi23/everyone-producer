@@ -1,11 +1,27 @@
 # Planning record
 
-Agent: Codex. Record the exact model displayed in the user's app when filling in Blackboard; do not guess it from generated code.
+- Coding agent: Codex.
+- Model label: Astra, as recalled by the project owner on December 2, 2026 (typed “codex austra”). The precise version was not recorded; do not add an invented version number.
+- Product: everyone producer — give independent musicians a producer-like discovery experience.
 
-User's product direction: help musicians specify reference artist/type, BPM, key, instrument and intended use before searching for beats, rather than manually opening many videos. The name is `everyone producer`, reflecting a producer-like experience for independent musicians.
+## Actual prompt from this project's conversation
 
-Example planning prompt (a reconstruction for reuse, not a verbatim claim):
+The following is copied verbatim from the user's planning message:
 
-> Build everyone producer: a small YouTube beat finder for independent musicians. Let users specify reference artist/type, BPM, key, instrument and creator-stated free non-profit/commercial terms. Preserve unknown metadata and show original license evidence. Keep the MVP one page, use a black/red cyberpunk aesthetic with readable text, and provide README.md, SPEC.md and AGENTS.md. Do not expose API keys or invent real results.
+> 标签化搜索是可以的 但是我想做到 我输入一段话 或者我的想法 就可以做到特别化的搜索 比如会按照推荐去给你推送伴奏 就不止标签这些 而是可以读取rapper的想法
 
-For the form's requested actual prompt, copy a real message from this chat, such as the user's message naming the app and explaining its mission. Do not submit the reconstructed prompt as a verbatim historical quote.
+English explanation (translation/summary, not a verbatim original prompt): The user wanted to describe a musical idea in natural language and receive tailored beat-search directions rather than rely only on manual tags. This shaped the creative-brief workflow.
+
+## Decisions and boundaries
+
+- One workspace, YouTube as the live discovery source.
+- Structured filters remain available; natural-language planning produces editable search directions.
+- Explicitly requested Gemini public-video clip analysis is an additional evaluation step. It does not download audio into the app or verify usage rights.
+- Show missing metadata as unknown and show creator-stated license evidence.
+- Keep demo data clearly labeled; never invent live results or tester feedback.
+- Secrets remain server-side in ignored configuration files or hosted secret variables.
+- Use a black/red interface with readable body text.
+
+## Honest state for submission
+
+UI and integration code are implemented. Real YouTube/Gemini calls with credentials, fresh-clone verification, and external-user feedback must be reported based on their actual completion state in TESTING.md. The initial Sites commits were not PR-reviewed; do not imply otherwise.

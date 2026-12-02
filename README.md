@@ -1,8 +1,12 @@
 # everyone producer
 
-Independent musicians waste time opening YouTube beats one by one to check whether they fit their idea. The current version is one creative workspace that turns a musical idea into YouTube searches, then requests evidence-based listening suggestions for a selected public video clip. Structured filters remain available.
+Independent musicians waste time opening YouTube beats one by one to check whether they fit their idea. The smallest version is a one-screen workspace that helps them find and evaluate a beat for a song idea. Users can describe the idea, search candidates, inspect creator-stated metadata, and optionally request model-generated listening suggestions.
 
 让每个独立音乐人，都能拥有与制作人一起寻找声音的体验。
+
+## Current status
+
+The offline demo works without credentials. The YouTube and Gemini integrations are implemented, but no successful real-key end-to-end run has been recorded yet. Demo data and canned creative briefs are explicitly labeled. Tests with mocked provider responses do not prove music-analysis quality.
 
 ## Implemented features (live credentials still required)
 
@@ -78,7 +82,9 @@ See `docs/TESTING.md` for manual scenarios and verification limits. Core code: `
 
 ## HW6 submission workflow
 
-This local project is the implementation, not a completed Blackboard submission. Create your own accessible GitHub repository. Keep feature work on branches, review pull requests, and merge them into `main`; deployment history alone is not the assignment's required GitHub PR history. Do not invent retroactive review or tester evidence.
+Submission repository: https://github.com/ChangChi23/everyone-producer
+
+Each Blackboard checkpoint requires this repository URL, not just the hosted website. Keep new work on branches and review pull requests before merging into `main`. The initial three commits were created during Sites development; they were not reviewed academic PRs. The checkpoint preparation is a subsequent, genuine branch/PR. Blackboard submission and outside-tester evidence are still separate required actions.
 
 1. Submit repository URL plus README, SPEC and AGENTS at checkpoints 1–2 (Dec 2, before class).
 2. At checkpoint 1, record the actual coding agent and model shown in your app and one planning prompt. See `docs/PLANNING.md`.
