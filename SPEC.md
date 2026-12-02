@@ -19,7 +19,7 @@ Describe an idea → review AI creative brief → choose a YouTube search direct
 - Error handling for missing key, malformed input, network/API failure, and empty results.
 
 ## Out of scope
-Audio downloads, automatic audio analysis, all-platform crawling, exhaustive YouTube search, rights verification, payment, login, cloud favorites, long-term behavioral recommendations and autonomous mass video analysis. Suggestions are grounded in model-reported observations, not guaranteed music-production judgments.
+Audio downloads, automatic precision BPM/key/chord measurement, all-platform crawling, exhaustive YouTube search, rights verification, payment, login, cloud favorites, long-term behavioral recommendations and autonomous mass video analysis. Suggestions are grounded in model-reported observations, not guaranteed music-production judgments.
 
 ## Stack and running
 TypeScript + React + Vinext, with a Cloudflare Worker route for YouTube requests. Sites hosting integration is retained. `npm ci && npm run dev -- --host 127.0.0.1 --port 5173`. Optional live credentials: `YOUTUBE_API_KEY` for search and `GEMINI_API_KEY` for planning/listening; `GEMINI_MODEL` and `MODEL_URL` control the official provider configuration. Put keys in ignored `.dev.vars`; production uses a Sites secret.
