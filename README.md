@@ -53,8 +53,8 @@ Use the local URL printed by Wrangler.
 From the repository root, with Podman running:
 
 ```sh
-podman build -t everyone-producer -f Containerfile .
-podman run --rm -p 127.0.0.1:8787:8787 everyone-producer
+podman build -t localhost/everyone-producer:latest -f Containerfile .
+podman run --rm -p 127.0.0.1:8787:8787 localhost/everyone-producer:latest
 ```
 
 Open http://127.0.0.1:8787. This starts Demo Library mode without credentials. For local Ollama or llmman, use the native setup below so the app can reach the model on your machine.

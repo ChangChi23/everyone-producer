@@ -76,3 +76,15 @@ This is a clean-clone reproducibility check, not an outside-human test. Live pro
 - The browser verified that the preset brief opens editable search wording without credentials. Editing a query containing an ampersand updated the encoded YouTube link, and restoring the suggestion reset the link text and URL.
 - Saved a real YouTube video under a custom name, reloaded the page, and reopened the same canonical video from Favorites. The saved link retained unknown metadata and licensing status.
 - All 20 automated tests, type checking and the production build passed. In-app YouTube search still needs a YouTube Data API key for live verification.
+
+## Submission verification — 2026-12-04
+
+Checked the HW6 release changes in a new local clone without real keys:
+
+- `npm ci` passed in the fresh clone. All 25 tests, `npm run typecheck`, and `npm run build` passed with the final changes. Tests cover the Ollama-style and hosted text protocols, credential separation, redirect rejection, and independent Gemini clip analysis.
+- A temporary loopback fixture implementing the Ollama-style chat protocol received the application's HTTP request and returned a validated plan. No API key was sent. This verifies the adapter and runtime with a fixture.
+- The dev server returned HTTP 200 for the homepage and status endpoint. All three setup indicators were false. A valid plan request without model credentials returned HTTP 503 with a Gemini setup message.
+- In the browser, Travis Scott, 130–145 BPM, F# minor, and Synth returned only AFTER HOURS. The card displayed 140 BPM and the demo's noncommercial-use label. The saved track and its `HW6 practice` tag survived reloading, and searching Favorites by the tag returned that track. [Screenshot](hw6-working-demo.jpg).
+- The Podman image built successfully. The application demo itself requires no API keys.
+
+The live Gemini result above used a separately configured key. Live YouTube Data API search and an outside-human trial are still pending. The outside feedback issue and response require that actual trial.

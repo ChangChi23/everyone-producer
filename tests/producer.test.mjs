@@ -33,7 +33,7 @@ test('Ollama and llmman chat wire works without credentials and validates the pl
     assert.equal(payload.format.type, 'object');
     assert.equal(init.headers.has('Authorization'), false);
     assert.equal(init.headers.has('x-goog-api-key'), false);
-    assert.equal(init.redirect, 'error');
+    assert.equal(init.redirect, 'manual');
     return Response.json({ message: { content: JSON.stringify(plan) } });
   });
   assert.equal(result.model, settings.MODEL_NAME);
@@ -46,9 +46,22 @@ test('hosted Chat Completions uses its own bearer key and accepts fenced JSON', 
     assert.equal(String(url), settings.MODEL_URL);
     assert.equal(init.headers.get('Authorization'), 'Bearer hosted-only');
     assert.equal(init.headers.has('x-goog-api-key'), false);
+    assert.equal(init.redirect, 'manual');
     return Response.json({ choices: [{ message: { content: '```json\n' + JSON.stringify(plan) + '\n```' } }] });
   });
   assert.equal(result.plan.filters.instrument, 'Guitar');
+});
+
+test('model requests reject redirects without following them', async () => {
+  const redirect = async (_url, init) => {
+    assert.equal(init.redirect, 'manual');
+    return Response.redirect('https://unrelated.example', 307);
+  };
+  const messages = [{ role: 'user', text: 'A mellow guitar beat' }];
+  const hosted = { MODEL_URL: 'https://model.example/v1/chat/completions', MODEL_NAME: 'example', MODEL_API_KEY: 'hosted-only' };
+  for (const settings of [env, hosted]) {
+    await assert.rejects(() => makePlan(settings, messages, redirect), error => error.status === 502);
+  }
 });
 
 test('local planning never routes clip analysis or the Gemini key to the text server', async () => {

@@ -66,11 +66,11 @@ export async function requestTextPlan(
   const requestBody = { model, messages, stream: false, ...(protocol === 'ollama' ? { format: schema } : {}) };
   let response: Response;
   try {
-    response = await fetcher(url, {
+    response = await fetcher(url.toString(), {
       method: 'POST',
       headers,
       body: JSON.stringify(requestBody),
-      redirect: 'error',
+      redirect: 'manual',
       signal: AbortSignal.timeout(90000),
     });
   } catch {

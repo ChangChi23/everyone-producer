@@ -18,7 +18,7 @@ export async function requestModel(env:ProducerEnv,input:unknown[],schema:unknow
  const model=env.GEMINI_MODEL||DEFAULT_MODEL;
  if(!/^[a-zA-Z0-9._-]{1,100}$/.test(model))throw new ProducerError('GEMINI_MODEL is invalid.',503);
  let response:Response;
- try{response=await fetcher(endpoint.toString(),{method:'POST',headers:{'Content-Type':'application/json','x-goog-api-key':env.GEMINI_API_KEY!,'Api-Revision':'2026-05-20'},body:JSON.stringify({model,input,store:false,response_format:{type:'text',mime_type:'application/json',schema}}),redirect:'error',signal:AbortSignal.timeout(90000)});}catch{throw new ProducerError('The connection to Gemini timed out or failed. Try again with a shorter clip.',504);}
+ try{response=await fetcher(endpoint.toString(),{method:'POST',headers:{'Content-Type':'application/json','x-goog-api-key':env.GEMINI_API_KEY!,'Api-Revision':'2026-05-20'},body:JSON.stringify({model,input,store:false,response_format:{type:'text',mime_type:'application/json',schema}}),redirect:'manual',signal:AbortSignal.timeout(90000)});}catch{throw new ProducerError('The connection to Gemini timed out or failed. Try again with a shorter clip.',504);}
  if(!response.ok){if(response.status===429)throw new ProducerError('The Gemini quota or rate limit was reached. Please try again later.',429);
  if(response.status===401||response.status===403)throw new ProducerError('Gemini denied access. Check the API key, project permissions, and service region.',503);
  if(response.status===400||response.status===404)throw new ProducerError('The model could not handle this request. Check that the model supports YouTube links, the video is public, and the clip starts within the video.',502);
