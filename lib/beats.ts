@@ -1,14 +1,14 @@
 export type License = 'nonprofit' | 'commercial' | 'free' | 'paid' | 'unknown';
 export type Beat = { id: string; title: string; producer: string; artist: string; bpm: number | null; key: string | null; instruments: string[]; mood: string; license: License; evidence: string; description: string; demo?: boolean; savedFromLink?: boolean; thumbnail?: string; published?: string; };
 export type Filters = { artist: string; min: string; max: string; key: string; instrument: string; license: string; complete: boolean; };
-export const licenses: Record<License, string> = { nonprofit: '免费非商业', commercial: '免费商业 · 有条件', free: '作者声明完全免费', paid: '需购买授权', unknown: '授权未确认' };
+export const licenses: Record<License, string> = { nonprofit: 'Free for noncommercial use', commercial: 'Free for commercial use with conditions', free: 'Creator says all uses are free', paid: 'Paid license required', unknown: 'License unverified' };
 export const demoBeats: Beat[] = [
- {id:'demo-1',title:'AFTER HOURS',producer:'NEON ARCHIVE',artist:'Travis Scott',bpm:140,key:'F# minor',instruments:['Synth'],mood:'Dark / Atmospheric',license:'nonprofit',evidence:'Free for non-profit use only. Purchase a lease for streaming platforms.',description:'虚构演示条目：用于展示氛围合成器伴奏的筛选与授权信息。'},
- {id:'demo-2',title:'COLD HEART',producer:'NIGHTSHIFT',artist:'Drake',bpm:92,key:'C minor',instruments:['Piano'],mood:'Melancholic / R&B',license:'commercial',evidence:'Free for commercial use up to 10,000 streams. Credit the producer.',description:'虚构演示条目：商业免费仍可能附带播放量及署名条件。'},
- {id:'demo-3',title:'REDLINE',producer:'STATIC THEORY',artist:'Playboi Carti',bpm:150,key:'D minor',instruments:['Synth'],mood:'Rage / Energetic',license:'paid',evidence:'Purchase a license before releasing any song using this beat.',description:'虚构演示条目：用于展示需要付费授权的结果。'},
- {id:'demo-4',title:'BLUE MEMORY',producer:'LOWLIGHT',artist:'Juice WRLD',bpm:160,key:'A minor',instruments:['Guitar'],mood:'Emotional / Melodic',license:'nonprofit',evidence:'Free for non-profit use only. Credit LOWLIGHT.',description:'虚构演示条目：吉他旋律，适合测试乐器和速度筛选。'},
- {id:'demo-5',title:'OPEN CIRCUIT',producer:'SIGNAL LAB',artist:'J. Cole',bpm:88,key:'E minor',instruments:['Piano','Guitar'],mood:'Soulful / Boom bap',license:'free',evidence:'Free for commercial and non-commercial use. No credit or purchase required.',description:'虚构演示条目：仅在作者明确声明时展示此免费类别。'},
- {id:'demo-6',title:'LOST FREQUENCY',producer:'VOID TAPES',artist:'Don Toliver',bpm:null,key:null,instruments:[],mood:'Spacey / Alternative',license:'unknown',evidence:'[FREE] Don Toliver type beat. Contact for details.',description:'虚构演示条目：标题中的 FREE 不足以确认使用授权，缺失的音乐参数保留为未知。'}
+ {id:'demo-1',title:'AFTER HOURS',producer:'NEON ARCHIVE',artist:'Travis Scott',bpm:140,key:'F# minor',instruments:['Synth'],mood:'Dark / Atmospheric',license:'nonprofit',evidence:'Free for non-profit use only. Purchase a lease for streaming platforms.',description:'A fictional atmospheric synth beat for exploring filters and licensing.'},
+ {id:'demo-2',title:'COLD HEART',producer:'NIGHTSHIFT',artist:'Drake',bpm:92,key:'C minor',instruments:['Piano'],mood:'Melancholic / R&B',license:'commercial',evidence:'Free for commercial use up to 10,000 streams. Credit the producer.',description:'A fictional beat with sample license terms that require credit and limit streams.'},
+ {id:'demo-3',title:'REDLINE',producer:'STATIC THEORY',artist:'Playboi Carti',bpm:150,key:'D minor',instruments:['Synth'],mood:'Rage / Energetic',license:'paid',evidence:'Purchase a license before releasing any song using this beat.',description:'A fictional beat with an example of a paid license.'},
+ {id:'demo-4',title:'BLUE MEMORY',producer:'LOWLIGHT',artist:'Juice WRLD',bpm:160,key:'A minor',instruments:['Guitar'],mood:'Emotional / Melodic',license:'nonprofit',evidence:'Free for non-profit use only. Credit LOWLIGHT.',description:'A fictional melodic guitar beat for trying the instrument and tempo filters.'},
+ {id:'demo-5',title:'OPEN CIRCUIT',producer:'SIGNAL LAB',artist:'J. Cole',bpm:88,key:'E minor',instruments:['Piano','Guitar'],mood:'Soulful / Boom bap',license:'free',evidence:'Free for commercial and non-commercial use. No credit or purchase required.',description:'A fictional beat with an example of a license that allows both commercial and noncommercial use.'},
+ {id:'demo-6',title:'LOST FREQUENCY',producer:'VOID TAPES',artist:'Don Toliver',bpm:null,key:null,instruments:[],mood:'Spacey / Alternative',license:'unknown',evidence:'[FREE] Don Toliver type beat. Contact for details.',description:'A fictional beat with missing musical details and an unverified license.'}
 ].map(b=>({...b,demo:true})) as Beat[];
 export function normalizeKey(value: string): string | null {
  const m=value.trim().match(/^([A-G])\s*([#♯b♭]?)\s*(major|minor|maj|min|m)?$/i); if(!m)return null;
@@ -23,7 +23,7 @@ export function parseMetadata(title: string, description: string) {
  const instruments=['Piano','Guitar','Synth','Strings','Flute','Brass'].filter(i=>new RegExp('\\b'+(i==='Synth'?'synth(?:esizer)?':i)+'\\b','i').test(text));
  const lines=description.split(/\n|(?<=[.!?])\s+/).map(s=>s.trim()).filter(Boolean);
  const evidenceLines=lines.filter(s=>/free|profit|commercial|licen[cs]e|lease|credit|purchase|monetiz|rights/i.test(s));
- const evidence=evidenceLines.join('\n') || ( /\bfree\b/i.test(title) ? title : '未找到明确授权声明。');
+ const evidence=evidenceLines.join('\n') || ( /\bfree\b/i.test(title) ? title : 'No clear license statement was found.');
  const terms=evidenceLines.join(' ');
  const non=/free\s+(?:for\s+)?(?:non[- ]?profit|non[- ]?commercial)|non[- ]?profit\s+(?:use\s+)?only/i.test(terms);
  const commercial=/free\s+(?:for\s+)?commercial(?:\s+use)?|commercial\s+use\s+(?:is\s+)?free/i.test(terms);
@@ -41,4 +41,27 @@ export function filterBeats(beats:Beat[], f:Filters) {
  const text=`${b.title} ${b.artist} ${b.description}`.toLowerCase();
  return (!f.artist||f.artist.toLowerCase().split(/\s+/).every(w=>text.includes(w)))&&(!f.min||(b.bpm!==null&&b.bpm>=Number(f.min)))&&(!f.max||(b.bpm!==null&&b.bpm<=Number(f.max)))&&(!f.key||b.key===f.key)&&(!f.instrument||b.instruments.includes(f.instrument))&&(!f.license||b.license===f.license||(f.license==='commercial'&&b.license==='free'))&&(!f.complete||(b.bpm!==null&&b.key!==null));
  });
+}
+
+
+// Earlier versions stored their own labels alongside personal bookmark names
+// and creator metadata. Refresh only the labels the app generated.
+const previousLinkTitle = 'YouTube \u4f34\u594f \u00b7 ';
+const previousNoLicense = '\u672a\u627e\u5230\u660e\u786e\u6388\u6743\u58f0\u660e\u3002';
+
+export function localizeSavedBeat(beat: Beat): Beat {
+  if (beat.demo) return demoBeats.find(demo => demo.id === beat.id) ?? beat;
+
+  if (beat.savedFromLink) {
+    return {
+      ...beat,
+      title: beat.title === previousLinkTitle + beat.id ? 'YouTube beat · ' + beat.id : beat.title,
+      producer: 'Saved from a YouTube link',
+      evidence: 'Check the original video for the full usage terms.',
+    };
+  }
+
+  return beat.evidence === previousNoLicense
+    ? { ...beat, evidence: 'No clear license statement was found.' }
+    : beat;
 }

@@ -29,7 +29,7 @@ export function youtubeId(value:string):string|null {
  return id&&/^[A-Za-z0-9_-]{11}$/.test(id)?id:null;
  }catch{return null;}
 }
-export const analysisRequestSchema=z.object({url:z.string().max(500).refine(v=>!!youtubeId(v),'请输入有效的公开 YouTube 视频链接。'),idea:z.string().trim().min(3).max(2000),start:z.number().int().min(0).max(3600),duration:z.union([z.literal(30),z.literal(60),z.literal(90)])}).strict();
+export const analysisRequestSchema=z.object({url:z.string().max(500).refine(v=>!!youtubeId(v),'Enter a valid public YouTube video link.'),idea:z.string().trim().min(3).max(2000),start:z.number().int().min(0).max(3600),duration:z.union([z.literal(30),z.literal(60),z.literal(90)])}).strict();
 export const analysisSchema=z.object({
  audioAccessible:z.boolean(),summary:shortText,
  observations:z.array(z.object({timestamp:z.string().regex(/^\d{1,3}:[0-5]\d$/),detail:shortText,confidence:z.enum(['low','medium','high'])}).strict()).max(6),

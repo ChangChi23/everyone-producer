@@ -7,7 +7,7 @@ Independent rappers and musicians often search YouTube by artist/type, then repe
 Describe an idea → review AI creative brief → choose a YouTube search direction → inspect metadata and usage → listen → optionally request a 30–90 second Gemini video/audio analysis → revise the idea or save results. Manual structured filtering remains available.
 
 ## In scope
-- Chinese interface, English music terminology, black/red cyberpunk-inspired design, readable typography and responsive layout.
+- English interface and music terminology, black/red cyberpunk-inspired design, readable typography and responsive layout.
 - Gemini natural-language brief generation and bounded follow-up context; a labeled canned demo remains available without keys.
 - Official Gemini public YouTube URL input, clipped 30/60/90-second analysis, original-video timestamps and evidence-linked suggestions. No application-side media download.
 - Artist/type keyword search through YouTube Data API v3; up to 50 candidates per request.

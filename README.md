@@ -2,7 +2,7 @@
 
 Independent musicians waste time opening YouTube beats one by one to check whether they fit their idea. The smallest version is a one-screen workspace that helps them find and evaluate a beat for a song idea. Users can describe the idea, search candidates, inspect creator-stated metadata, and optionally request model-generated listening suggestions.
 
-让每个独立音乐人，都能拥有与制作人一起寻找声音的体验。
+A creative workspace for independent artists.
 
 ## Current status
 
@@ -12,7 +12,7 @@ The offline demo works without credentials. The YouTube and Gemini integrations 
 
 - Natural-language creative brief, follow-up refinement, and up to two alternative search queries.
 - Public YouTube URL analysis through Gemini; select a 30/60/90-second clip, inspect timestamped observations, fit explanations and tentative creative suggestions. The application does not download, separate or store video/audio.
-- Black/red responsive interface with readable Chinese text and keyboard-accessible controls.
+- Black/red responsive interface with readable English text and keyboard-accessible controls.
 - YouTube Data API search and video-detail retrieval through a server-only route.
 - Title/description extraction for BPM, key, instrument, and conservative license categorization, with original evidence.
 - Filtering, BPM sorting, YouTube embedded playback, browser-local favorites and searchable personal tags.
@@ -50,7 +50,7 @@ Use the local URL printed by Wrangler. The optional Containerfile is not include
 
 ## Example
 
-In **演示曲库**, enter `Travis Scott`, set BPM to `130`–`145`, select `F# minor` and `Synth`, then click **寻找我的 Beat**. The fictional `AFTER HOURS` card is the only match. Open it to inspect the example licensing text, save it, and use **我的收藏** to add a tag such as `练习`.
+In **Demo Library**, enter `Travis Scott`, set BPM to `130`–`145`, select `F# minor` and `Synth`, then click **Find Beats**. The fictional `AFTER HOURS` card is the only match. Open it to inspect the example licensing text, save it, and use **Favorites** to add a tag such as `practice`.
 
 For real data, switch to **YouTube**, enter a reference artist/type, and search. The backend retrieves at most 50 candidates per request, reads their full descriptions, then the client applies metadata filters. A narrow filter can produce zero results even when other matching videos exist elsewhere on YouTube. Only press search to issue a request. When the in-app search is unavailable or returns no matches, open the same query on YouTube and paste a chosen video URL back into the listening workspace. The in-app filters do not apply to external results.
 
@@ -95,10 +95,10 @@ Each Blackboard checkpoint requires this repository URL, not just the hosted web
 
 See `docs/AI-SETUP.md` for credential setup and verification. In the creative workspace:
 
-1. Describe a song idea in **聊创作**, click **理解我的想法**, review the interpretation, edit the search wording and choose a search direction. Follow-up text revises the current brief. Up to eight bounded messages are submitted; the interface keeps recent context in page memory, not an account history.
-2. **体验演示流程** uses one clearly labeled, prewritten example. It is not a fallback pretending to understand arbitrary text.
-3. Choose **听音分析** on a real search result, or paste a public YouTube URL in **听这首 Beat**. You can play and bookmark a pasted link without credentials. Requesting AI analysis requires a Gemini key.
-4. Enter your creative goal and select an interval. Click **分析这段伴奏**. Only this explicit action requests model analysis. No background mass analysis or hidden autoplay occurs.
+1. Describe a song idea in **Develop an Idea**, click **Develop My Idea**, review the interpretation, edit the search wording and choose a search direction. Follow-up text revises the current brief. Up to eight bounded messages are submitted; the interface keeps recent context in page memory, not an account history.
+2. **Try the demo** uses one clearly labeled, prewritten example. It is not a fallback pretending to understand arbitrary text.
+3. Choose **Analyze Beat** on a real search result, or paste a public YouTube URL in **Listen & Analyze**. You can play and bookmark a pasted link without credentials. Requesting AI analysis requires a Gemini key.
+4. Enter your creative goal and select an interval. Click **Analyze This Clip**. Only this explicit action requests model analysis. No background mass analysis or hidden autoplay occurs.
 5. Compare timestamps and suggestions against the visible YouTube player. Unavailable audio produces no listening conclusions. Client cancellation stops waiting but cannot guarantee provider billing cancellation.
 
 Requests send your creative text and, for analysis, a canonical public YouTube URL to Google Gemini. `store:false` disables stored Interactions history; Google's API terms still govern processing. The app never fetches media files, extracts audio, downloads videos, or uploads private files. Restrict this prototype to owner-private access while using your own API quotas. Before wider publication, add account-level quotas and review service terms.
