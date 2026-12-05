@@ -38,6 +38,10 @@ The final README includes both Node and Podman instructions and documents `MODEL
 
 **Screenshot:** Attach [hw6-working-demo.jpg](hw6-working-demo.jpg) in Blackboard. It shows the filters and the matching fictional demo track.
 
+**Personal trial**
+
+During my trial, clicking Find Beats seemed to do nothing because the matching card was below the visible area. I reported the problem and retested the fix. The app now moves to the results, and the same search showed AFTER HOURS. [Issue #7](https://github.com/ChangChi23/everyone-producer/issues/7) · [Fix PR #6](https://github.com/ChangChi23/everyone-producer/pull/6).
+
 **Outside feedback:** Pending an actual trial. Record the workflow the tester tried and their reaction, including what they expected if something was confusing. Add the GitHub issue and the fixing PR or reasoned reply to the form once they exist.
 
 ## Checkpoint 4 — two-minute presentation (December 9)

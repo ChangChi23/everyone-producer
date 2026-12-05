@@ -14,6 +14,8 @@ When I look for a beat, I open a lot of YouTube videos just to find out whether 
 
 Fill this section after a real person tries the README workflow. Say what they attempted, what they found, and what you changed or why you decided against changing it. Link the actual feedback issue and the response or fixing PR in the presentation notes.
 
+Personal trial note for demo Q&A. When I clicked Find Beats in a narrow window, I could not see the result. The app now scrolls to the results, and I confirmed it worked on the same search. [Issue #7](https://github.com/ChangChi23/everyone-producer/issues/7) · [Fix PR #6](https://github.com/ChangChi23/everyone-producer/pull/6).
+
 ## 1:40–2:00 — Tradeoff and next step
 
 The filters use information creators publish with their videos. A missing key or BPM stays unknown. Next I would show which search condition excluded a result so artists can relax a filter without guessing.
