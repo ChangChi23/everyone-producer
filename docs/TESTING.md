@@ -95,3 +95,11 @@ The live Gemini result above used a separately configured key. Live YouTube Data
 - In a 480 × 625 production preview, the same Travis Scott / 130–145 BPM / F# minor / Synth search, with BPM and key required, focused the results heading and brought the AFTER HOURS card into view. Enter submitted the same search. A Flute filter showed the no-results state.
 - Reversed BPM bounds and a missing artist in YouTube mode showed inline form alerts. A valid YouTube query without an API key moved to the results area and displayed a direct YouTube search link.
 - All 25 automated tests, TypeScript validation, and the production build passed.
+
+## Project owner feedback — 2026-12-04
+
+- **Search results were easy to miss.** The owner reported that Find Beats appeared to do nothing. The app now brings the results into view after a valid search. The owner tried the deployed fix and confirmed it worked. [Issue #7](https://github.com/ChangChi23/everyone-producer/issues/7) · [Fix PR #6](https://github.com/ChangChi23/everyone-producer/pull/6).
+- **Gemini setup blocked the creative assistant.** The owner shared the setup message after trying a Travis Scott style prompt. The no-key Demo Library remains available for the assignment. After configuring the private demo's server, the deployed app returned search directions for a test prompt and timestamped observations for a public 30-second clip. [Setup instructions](AI-SETUP.md).
+- **Use English throughout the site.** The owner requested English after seeing Chinese interface copy. The interface and generated response instructions were updated. [Localization PR #4](https://github.com/ChangChi23/everyone-producer/pull/4).
+
+Feedback from a separate tester is pending.
