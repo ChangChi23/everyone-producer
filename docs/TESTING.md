@@ -69,3 +69,10 @@ This is a clean-clone reproducibility check, not an outside-human test. Live pro
 - The listening workspace accepted the public [Mellow beat video](https://www.youtube.com/watch?v=mR3mtS1NMoI) and initialized YouTube's embedded player. Requesting a 30-second analysis without a Gemini key displayed the configuration error.
 - A regression test requires a timestamped observation before a response can qualify as a listening analysis.
 - Hosted and local keys were missing at the time of the check. True in-app search results and model analysis remain to be verified with API credentials. No outside-user feedback has been recorded in this update.
+
+## Editable search and link bookmarks — 2026-12-04
+
+- The prior local live check with Gemini 3.8 Flash returned two real search directions and a 30-second analysis of a public beat with four timestamped observations and three suggestions. Gemini 4 Hydrogen returned a service-capacity error during that check.
+- The browser verified that the preset brief opens editable search wording without credentials. Editing a query containing an ampersand updated the encoded YouTube link, and restoring the suggestion reset the link text and URL.
+- Saved a real YouTube video under a custom name, reloaded the page, and reopened the same canonical video from Favorites. The saved link retained unknown metadata and licensing status.
+- All 20 automated tests, type checking and the production build passed. In-app YouTube search still needs a YouTube Data API key for live verification.

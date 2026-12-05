@@ -1,7 +1,7 @@
 export type ProducerEnv={GEMINI_API_KEY?:string;MODEL_URL?:string;GEMINI_MODEL?:string};
 export class ProducerError extends Error {status:number;constructor(message:string,status=502){super(message);this.status=status;}}
 export const MODEL_URL='https://generativelanguage.googleapis.com/v1beta/interactions';
-export const DEFAULT_MODEL='gemini-4-hydrogen';
+export const DEFAULT_MODEL='gemini-3.8-flash';
 export function configured(key?:string){return !!key?.trim()&&!/replace_with|your_.*key/i.test(key);}
 export function modelText(body:unknown):string {
  const data=body as {status?:string;steps?:{type?:string;content?:{type?:string;text?:string}[]}[]};

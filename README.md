@@ -60,7 +60,7 @@ For real data, switch to **YouTube**, enter a reference artist/type, and search.
 | --- | --- | --- |
 | `YOUTUBE_API_KEY` | unset | Server-only YouTube search credential |
 | `GEMINI_API_KEY` | unset | Server-only Gemini credential for planning and video analysis |
-| `GEMINI_MODEL` | `gemini-4-hydrogen` | Model supporting public YouTube video inputs and structured output; verify availability in your account |
+| `GEMINI_MODEL` | `gemini-3.8-flash` | Model supporting public YouTube video inputs and structured output; verify availability in your account |
 | `MODEL_URL` | `https://generativelanguage.googleapis.com/v1beta/interactions` | Google Interactions endpoint; only this official endpoint is accepted so credentials cannot be forwarded elsewhere |
 | Source | Demo | Fictional, labeled sample collection |
 | Filters | Unrestricted | Artist/type, 30–300 BPM input range, key, instrument, license, complete metadata |
@@ -95,9 +95,9 @@ Each Blackboard checkpoint requires this repository URL, not just the hosted web
 
 See `docs/AI-SETUP.md` for credential setup and verification. In the creative workspace:
 
-1. Describe a song idea in **聊创作**, click **理解我的想法**, review the interpretation and choose a search direction. Follow-up text revises the current brief. Up to eight bounded messages are submitted; the interface keeps recent context in page memory, not an account history.
+1. Describe a song idea in **聊创作**, click **理解我的想法**, review the interpretation, edit the search wording and choose a search direction. Follow-up text revises the current brief. Up to eight bounded messages are submitted; the interface keeps recent context in page memory, not an account history.
 2. **体验演示流程** uses one clearly labeled, prewritten example. It is not a fallback pretending to understand arbitrary text.
-3. Choose **听音分析** on a real search result, or paste a public YouTube URL in **听这首 Beat**. This direct-link workflow does not need a YouTube Data API key, but it does need a Gemini key.
+3. Choose **听音分析** on a real search result, or paste a public YouTube URL in **听这首 Beat**. You can play and bookmark a pasted link without credentials. Requesting AI analysis requires a Gemini key.
 4. Enter your creative goal and select an interval. Click **分析这段伴奏**. Only this explicit action requests model analysis. No background mass analysis or hidden autoplay occurs.
 5. Compare timestamps and suggestions against the visible YouTube player. Unavailable audio produces no listening conclusions. Client cancellation stops waiting but cannot guarantee provider billing cancellation.
 
