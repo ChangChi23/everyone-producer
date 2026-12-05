@@ -12,12 +12,12 @@ When I look for a beat, I open a lot of YouTube videos just to find out whether 
 
 ## 1:20–1:40 — Outside feedback
 
-Fill this section after a real person tries the README workflow. Say what they attempted, what they found, and what you changed or why you decided against changing it. Link the actual feedback issue and the response or fixing PR in the presentation notes.
+A friend tried the app and said it worked well overall, but some responses felt slow. I logged that feedback and kept the current model for this release. I want to measure which requests are slow before switching models. [Issue #9](https://github.com/ChangChi23/everyone-producer/issues/9) · [Response](https://github.com/ChangChi23/everyone-producer/issues/9#issuecomment-7429246330).
 
 Personal trial note for demo Q&A. When I clicked Find Beats in a narrow window, I could not see the result. The app now scrolls to the results, and I confirmed it worked on the same search. [Issue #7](https://github.com/ChangChi23/everyone-producer/issues/7) · [Fix PR #6](https://github.com/ChangChi23/everyone-producer/pull/6).
 
 ## 1:40–2:00 — Tradeoff and next step
 
-The filters use information creators publish with their videos. A missing key or BPM stays unknown. Next I would show which search condition excluded a result so artists can relax a filter without guessing.
+Demo Library runs without credentials, while creative planning and clip analysis can require waiting for an AI response. Next I would time those workflows separately and compare compatible models on both speed and output quality.
 
 If asked how it works, the server converts the idea into search terms through the configured model. The browser applies the filters to video metadata. Gemini clip analysis is a separate optional step for a selected public video.

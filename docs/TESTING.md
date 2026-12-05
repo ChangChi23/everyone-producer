@@ -87,7 +87,7 @@ Checked the HW6 release changes in a new local clone without real keys:
 - In the browser, Travis Scott, 130–145 BPM, F# minor, and Synth returned only AFTER HOURS. The card displayed 140 BPM and the demo's noncommercial-use label. The saved track and its `HW6 practice` tag survived reloading, and searching Favorites by the tag returned that track. [Screenshot](hw6-working-demo.jpg).
 - The Podman image built successfully. The application demo itself requires no API keys.
 
-The live Gemini result above used a separately configured key. Live YouTube Data API search and an outside-human trial are still pending. The outside feedback issue and response require that actual trial.
+The live Gemini result above used a separately configured key. Live YouTube Data API search remains unverified. The outside trial is recorded below.
 
 ## Search feedback regression — 2026-12-04
 
@@ -102,4 +102,8 @@ The live Gemini result above used a separately configured key. Live YouTube Data
 - **Gemini setup blocked the creative assistant.** The owner shared the setup message after trying a Travis Scott style prompt. The no-key Demo Library remains available for the assignment. After configuring the private demo's server, the deployed app returned search directions for a test prompt and timestamped observations for a public 30-second clip. [Setup instructions](AI-SETUP.md).
 - **Use English throughout the site.** The owner requested English after seeing Chinese interface copy. The interface and generated response instructions were updated. [Localization PR #4](https://github.com/ChangChi23/everyone-producer/pull/4).
 
-Feedback from a separate tester is pending.
+## Outside tester feedback — 2026-12-04
+
+- A friend tried the app, liked it overall, and found the response time a little slow. The owner relayed that feedback. The report was qualitative.
+- The response records the decision to keep the current model for this release and measure creative planning and clip analysis separately before comparing models. [Issue #9](https://github.com/ChangChi23/everyone-producer/issues/9) · [Response](https://github.com/ChangChi23/everyone-producer/issues/9#issuecomment-7429246330).
+- The hosted demo is active with owner-only access and runs independently of the local development server. Reviewers can run the public repository locally and try Demo Library without credentials.
