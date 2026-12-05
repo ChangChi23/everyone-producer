@@ -42,11 +42,13 @@ The final README includes both Node and Podman instructions and documents `MODEL
 
 During my trial, clicking Find Beats seemed to do nothing because the matching card was below the visible area. I reported the problem and retested the fix. The app now moves to the results, and the same search showed AFTER HOURS. [Issue #7](https://github.com/ChangChi23/everyone-producer/issues/7) · [Fix PR #6](https://github.com/ChangChi23/everyone-producer/pull/6).
 
-**Outside feedback:** Pending an actual trial. Record the workflow the tester tried and their reaction, including what they expected if something was confusing. Add the GitHub issue and the fixing PR or reasoned reply to the form once they exist.
+**Outside feedback**
+
+A friend tried the app and said it worked well overall, although responses sometimes felt slow. I kept the current model for this release because the feedback was qualitative. My next step would be to time creative planning and clip analysis separately before comparing models for speed and output quality. [Issue #9](https://github.com/ChangChi23/everyone-producer/issues/9) · [Response](https://github.com/ChangChi23/everyone-producer/issues/9#issuecomment-7429246330).
 
 ## Checkpoint 4 — two-minute presentation (December 9)
 
-Use the [presentation notes](PRESENTATION.md). Fill in the outside feedback and response before presenting, start the demo before your turn, and paste the four-part notes and repository URL into Blackboard.
+Use the [presentation notes](PRESENTATION.md). Start the demo before your turn and paste the four-part notes and repository URL into Blackboard.
 
 ## Before clicking Submit
 
