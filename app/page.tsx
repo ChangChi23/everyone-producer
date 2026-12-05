@@ -7,11 +7,19 @@ import { Beat, Filters, demoBeats, filterBeats, licenses, localizeSavedBeat } fr
 import { beatSearchQuery, youtubeSearchUrl } from '../lib/youtube-search';
 const empty:Filters={artist:'',min:'',max:'',key:'',instrument:'',license:'',complete:false};
 const keys=['C','C#','D','D#','E','F','F#','G','G#','A','A#','B','Db','Eb','Gb','Ab','Bb'].flatMap(n=>[n+' minor',n+' major']);
+function showSection(selector: string) {
+ const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+ document.querySelector(selector)?.scrollIntoView({ behavior: reduceMotion ? 'instant' : 'smooth', block: 'start' });
+}
+
 export default function Home(){
  const [mode,setMode]=useState<'demo'|'live'>('demo'); const [tab,setTab]=useState('discover');
  const [form,setForm]=useState<Filters>(empty); const [applied,setApplied]=useState<Filters>(empty);
  const [beats,setBeats]=useState<Beat[]>(demoBeats); const [saved,setSaved]=useState<Beat[]>([]);
  const [ready,setReady]=useState(false); const [loading,setLoading]=useState(false); const [error,setError]=useState('');
+ const [formError, setFormError] = useState('');
+ const [searchRevision, setSearchRevision] = useState(0);
+ const resultsHeading = useRef<HTMLHeadingElement>(null);
  const [selected,setSelected]=useState<Beat|null>(null); const [guide,setGuide]=useState(false); const [sort,setSort]=useState('relevance');
  const [analysisTarget,setAnalysisTarget]=useState<{url:string;revision:number}|null>(null); const [exclusions,setExclusions]=useState<string[]>([]); const [searchContext,setSearchContext]=useState('');
  const [searchQuery, setSearchQuery] = useState('');
@@ -23,6 +31,11 @@ export default function Home(){
  useEffect(()=>{if(toast){const t=setTimeout(()=>setToast(''),3500);return()=>clearTimeout(t);}},[toast]);
  useEffect(()=>{if(selected)dialog.current?.showModal();else dialog.current?.close();},[selected]);
  useEffect(()=>{if(guide)help.current?.showModal();else help.current?.close();},[guide]);
+ useEffect(() => {
+  if (searchRevision === 0) return;
+  resultsHeading.current?.focus({ preventScroll: true });
+  showSection('#beat-search-results');
+ }, [searchRevision]);
  const update=(field:keyof Filters,value:string|boolean)=>setForm(f=>({...f,[field]:value}));
  function resetSearchDirection() {
   setActiveDirection(null);
@@ -33,6 +46,7 @@ export default function Home(){
  function changeMode(value: 'demo' | 'live') {
   setMode(value);
   setError('');
+  setFormError('');
   resetSearchDirection();
   setBeats(value === 'demo' ? demoBeats : []);
   setApplied(empty);
@@ -56,32 +70,36 @@ export default function Home(){
   event.preventDefault();
   if (loading) return;
   setError('');
+  setFormError('');
   if ((form.min && (+form.min < 30 || +form.min > 300)) ||
       (form.max && (+form.max < 30 || +form.max > 300)) ||
       (form.min && form.max && +form.min > +form.max)) {
-   setError('Enter a range between 30 and 300 BPM. The minimum must be at or below the maximum.');
+   setFormError('Enter a range between 30 and 300 BPM. The minimum must be at or below the maximum.');
    return;
   }
   if (mode === 'demo') {
    setApplied({ ...form });
    setBeats(demoBeats);
+   setSearchRevision(revision => revision + 1);
    return;
   }
   const artist = form.artist.trim();
   const direction = activeDirection?.artist === artist ? activeDirection : null;
   if (!direction && artist.length < 2) {
-   setError('Enter a reference artist or beat style to start searching.');
+   setFormError('Enter a reference artist or beat style to start searching.');
    return;
   }
   if (!direction) resetSearchDirection();
   const query = direction?.query ?? [artist, form.instrument].filter(Boolean).join(' ');
   setApplied({ ...form });
+  setSearchRevision(revision => revision + 1);
   await loadYouTube(query);
  }
  async function searchPlan(query: string, plan: ProducerPlan, demo: boolean) {
   if (loading) return;
   setTab('discover');
   setError('');
+  setFormError('');
   setForm(plan.filters);
   setApplied(plan.filters);
   setExclusions(plan.excludedInstruments);
@@ -96,10 +114,6 @@ export default function Home(){
    setMode('live');
    await loadYouTube(query);
   }
- }
- function showSection(selector: string) {
-  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  document.querySelector(selector)?.scrollIntoView({ behavior: reduceMotion ? 'instant' : 'smooth', block: 'start' });
  }
  function openListening(url: string) {
   setSelected(null);
@@ -136,25 +150,26 @@ export default function Home(){
  const manualQuery = [form.artist.trim(), form.instrument].filter(Boolean).join(' ');
  const externalQuery = searchQuery || (form.artist.trim().length >= 2 ? manualQuery : '');
  const fallbackUrl = externalQuery ? youtubeSearchUrl(beatSearchQuery(externalQuery)) : '';
- function preset(artist:string){resetSearchDirection();setForm({...empty,artist});setMode('demo');setBeats(demoBeats);setApplied({...empty,artist});setError('');setTab('discover');}
+ function preset(artist:string){resetSearchDirection();setForm({...empty,artist});setMode('demo');setBeats(demoBeats);setApplied({...empty,artist});setError('');setFormError('');setTab('discover');}
  return <div className="app-shell">
   <header className="header"><a href="/" className="brand" aria-label="everyone producer home"><span className="brand-icon"><AudioLines size={24}/></span><span>everyone<span className="brand-light">producer</span><i>YOUR SOUND. YOUR RULES.</i></span></a><nav aria-label="Main navigation"><button className={tab==='discover'?'nav-active':''} onClick={()=>setTab('discover')}>Discover</button><button className={tab==='saved'?'nav-active':''} onClick={()=>{setTab('saved');showSection('.results-panel');}}>Favorites <span className="count">{saved.length}</span></button><button onClick={()=>setGuide(true)}>Guide</button></nav><div className="header-note"><span className="status-dot"/> INDEPENDENT BY DESIGN</div></header>
   <main>
    <section className="hero"><div className="hero-copy"><div className="eyebrow"><span/> THE PRODUCER EXPERIENCE, FOR EVERYONE</div><h1>Your idea.<br/>Your sound.<span> Your stage.</span></h1><p>Start with the track you want to make.<br/>Explore beats that fit your sound.</p><div className="hero-bottom"><span><Headphones size={17}/> For independent artists</span><span className="hero-divider"/> SEARCH WITH INTENTION</div></div><div className="sonic-art" aria-hidden="true"><div className="art-grid"/><div className="orbit orbit-one"/><div className="orbit orbit-two"/><div className="record"><div className="record-center"><AudioLines size={40}/></div></div><div className="art-caption">EVERYONE<br/><strong>IS A PRODUCER.</strong></div><div className="waveform">{Array.from({length:48},(_,i)=><i key={i} style={{height:(9+Math.abs(Math.sin(i*1.8)*Math.cos(i*.28))*65).toFixed(2)+'px'}}/>)}</div><div className="art-coordinate">EP / SOUND EXPLORATION SYSTEM</div></div></section>
    <ProducerStudio onSearch={searchPlan} searching={loading} seedUrl={analysisTarget} savedIds={saved.map(beat => beat.id)} onSaveLink={saveVideoLink}/>
    <section className="workspace" aria-label="Beat search workspace">
-    <aside className="filters"><div className="panel-heading"><h2><SlidersHorizontal size={18}/> Shape your search</h2><button aria-label="Reset filters" title="Reset filters" className="icon-button" onClick={()=>{setForm(empty);setApplied(empty);resetSearchDirection();setError('');}}><RotateCcw size={16}/></button></div>
-     <form onSubmit={search}><label>Reference artist or style<input maxLength={100} value={form.artist} onChange={e=>update('artist',e.target.value)} placeholder="e.g. Travis Scott or Drake"/></label><div className="quick-artists">{['Travis Scott','Drake','Juice WRLD'].map(a=><button type="button" key={a} onClick={()=>update('artist',a)}>{a}</button>)}</div>
+    <aside className="filters"><div className="panel-heading"><h2><SlidersHorizontal size={18}/> Shape your search</h2><button aria-label="Reset filters" title="Reset filters" className="icon-button" onClick={()=>{setForm(empty);setApplied(empty);resetSearchDirection();setError('');setFormError('');}}><RotateCcw size={16}/></button></div>
+     <form onSubmit={search} onChange={()=>setFormError('')}><label>Reference artist or style<input maxLength={100} value={form.artist} onChange={e=>update('artist',e.target.value)} placeholder="e.g. Travis Scott or Drake"/></label><div className="quick-artists">{['Travis Scott','Drake','Juice WRLD'].map(a=><button type="button" key={a} onClick={()=>update('artist',a)}>{a}</button>)}</div>
       <fieldset><legend>Tempo (BPM)</legend><div className="bpm-inputs"><input type="number" min="30" max="300" placeholder="Min" aria-label="Minimum BPM" value={form.min} onChange={e=>update('min',e.target.value)}/><span>—</span><input type="number" min="30" max="300" placeholder="Max" aria-label="Maximum BPM" value={form.max} onChange={e=>update('max',e.target.value)}/></div><div className="tempo-presets">{[['Slow','60','90'],['Mid','90','120'],['Fast','120','180']].map(([label,min,max])=><button type="button" className={form.min===min&&form.max===max?'chosen':''} key={label} onClick={()=>setForm(f=>({...f,min,max}))}>{label}</button>)}</div></fieldset>
       <label>Key<div className="select-wrap"><select value={form.key} onChange={e=>update('key',e.target.value)}><option value="">Any key</option>{keys.map(k=><option key={k}>{k}</option>)}</select><ChevronDown size={16}/></div></label>
       <label>Instrument<div className="select-wrap"><select value={form.instrument} onChange={e=>update('instrument',e.target.value)}><option value="">Any instrument</option>{[['Piano','Piano'],['Guitar','Guitar'],['Synth','Synth'],['Strings','Strings'],['Flute','Flute'],['Brass','Brass']].map(([v,l])=><option value={v} key={v}>{l}</option>)}</select><ChevronDown size={16}/></div></label>
       <label>Usage rights<div className="select-wrap"><select value={form.license} onChange={e=>update('license',e.target.value)}><option value="">Any license</option>{Object.entries(licenses).map(([v,l])=><option value={v} key={v}>{l}</option>)}</select><ChevronDown size={16}/></div></label>
       <label className="checkbox-label"><input type="checkbox" checked={form.complete} onChange={e=>update('complete',e.target.checked)}/>Only show beats with a listed BPM and key</label>
-      <button className="search-button" disabled={loading||tab==='saved'} type="submit"><Search size={18}/>{loading?'Searching beats…':'Find Beats'}</button>
+      <button className="search-button" disabled={loading||tab==='saved'} type="submit" aria-controls="beat-search-results"><Search size={18}/>{loading?'Searching beats…':'Find Beats'}</button>
+      {formError && <p className="error-message" role="alert">{formError}</p>}
       <p className="filter-note">Review the full license before releasing music.</p>
      </form><div className="sidebar-footer"><AudioLines size={20}/><div>Save a beat to revisit it later.</div></div>
     </aside>
-    <section className="results-panel"><div className="results-top"><div><div className="eyebrow small">{tab==='saved'?'YOUR PERSONAL CRATE':'FIND YOUR FREQUENCY'}</div><h2>{tab==='saved'?'Favorites':'Find your next beat'}<span className="title-period">.</span></h2></div>{tab==='discover'&&<div className="source-switch" aria-label="Result source"><button disabled={loading} aria-pressed={mode==='demo'} className={mode==='demo'?'active':''} onClick={()=>changeMode('demo')}>Demo Library</button><button disabled={loading} aria-pressed={mode==='live'} className={mode==='live'?'active':''} onClick={()=>changeMode('live')}><Radio size={14}/> YouTube</button></div>}</div>
+    <section className="results-panel" id="beat-search-results" aria-labelledby="beat-search-heading"><div className="results-top"><div><div className="eyebrow small">{tab==='saved'?'YOUR PERSONAL CRATE':'FIND YOUR FREQUENCY'}</div><h2 id="beat-search-heading" ref={resultsHeading} tabIndex={-1}>{tab==='saved'?'Favorites':'Find your next beat'}<span className="title-period">.</span></h2></div>{tab==='discover'&&<div className="source-switch" aria-label="Result source"><button disabled={loading} aria-pressed={mode==='demo'} className={mode==='demo'?'active':''} onClick={()=>changeMode('demo')}>Demo Library</button><button disabled={loading} aria-pressed={mode==='live'} className={mode==='live'?'active':''} onClick={()=>changeMode('live')}><Radio size={14}/> YouTube</button></div>}</div>
      {tab==='discover'?<div className="source-notice"><Info size={16}/><span>{mode==='demo'?'Explore filtering and saving with fictional tracks. Switch to YouTube for live search.':'Beat details come from YouTube titles and descriptions. When a creator leaves out a detail, it appears as unknown.'}</span></div>:<div className="saved-search"><Search size={17}/><input value={savedQuery} onChange={e=>setSavedQuery(e.target.value)} placeholder="Search by title, artist, or tag" aria-label="Search Favorites"/></div>}
      {searchContext&&<div className="search-context"><MessageCircle size={16}/><span>{searchContext}<small>These results match the search text. Choose Analyze Beat on a real track to get audio observations.</small></span></div>}{error&&<div className="error-message" role="alert">{error}</div>}
      {tab === 'discover' && mode === 'live' && !loading && (error || results.length === 0) && fallbackUrl && (

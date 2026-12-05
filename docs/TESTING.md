@@ -88,3 +88,10 @@ Checked the HW6 release changes in a new local clone without real keys:
 - The Podman image built successfully. The application demo itself requires no API keys.
 
 The live Gemini result above used a separately configured key. Live YouTube Data API search and an outside-human trial are still pending. The outside feedback issue and response require that actual trial.
+
+## Search feedback regression — 2026-12-04
+
+- Reproduced the project owner's report at a narrow width. The search found one result, but focus stayed on Find Beats and the result card was below the button.
+- In a 480 × 625 production preview, the same Travis Scott / 130–145 BPM / F# minor / Synth search, with BPM and key required, focused the results heading and brought the AFTER HOURS card into view. Enter submitted the same search. A Flute filter showed the no-results state.
+- Reversed BPM bounds and a missing artist in YouTube mode showed inline form alerts. A valid YouTube query without an API key moved to the results area and displayed a direct YouTube search link.
+- All 25 automated tests, TypeScript validation, and the production build passed.
