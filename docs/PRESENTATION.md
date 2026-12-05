@@ -1,8 +1,21 @@
-# Two-minute presentation outline
+# Two-minute presentation
 
-- 0:00–0:20 — Problem: I waste time opening YouTube beats to inspect whether their tempo, key, instruments and usage terms fit my song idea. everyone producer lets me specify those requirements first.
-- 0:20–1:20 — Working demo: choose a source, set artist/BPM/key, inspect result evidence, preview a live result if configured, save it and add a tag. If using fixtures, explicitly say they are fictional demo data; do not call this live YouTube search.
-- 1:20–1:40 — Outside tester feedback: PENDING. Replace with a real tester's feedback, issue link and PR/change or reasoned response.
-- 1:40–2:00 — Tradeoff: metadata comes from creator-written descriptions, not audio analysis. Missing data stays unknown. Next: better multilingual extraction and a conversational way to edit search preferences.
+## 0:00–0:20 — Problem
 
-Be ready to explain the flow: browser → server route → YouTube search → full descriptions → metadata parser → local filters. The key stays server-side.
+When I look for a beat, I open a lot of YouTube videos just to find out whether the tempo, key, instruments, and usage terms fit my track. I built everyone producer to put that information and my shortlist in one place.
+
+## 0:20–1:20 — Demo
+
+1. Open Demo Library. Enter Travis Scott, set BPM to 130–145, choose F# minor and Synth, then click Find Beats. Say that the library uses fictional tracks so anyone can run the demo without a key.
+2. Open AFTER HOURS. Show the tempo, key and creator-terms example. Bookmark it and find it again under Favorites.
+3. If time permits, open the deployed site and enter: “I want a late-night guitar beat with room for a quiet verse and a sung hook.” Show the editable search direction or a previously verified screenshot if the provider is slow.
+
+## 1:20–1:40 — Outside feedback
+
+Fill this section after a real person tries the README workflow. Say what they attempted, what they found, and what you changed or why you decided against changing it. Link the actual feedback issue and the response or fixing PR in the presentation notes.
+
+## 1:40–2:00 — Tradeoff and next step
+
+The filters use information creators publish with their videos. A missing key or BPM stays unknown. Next I would show which search condition excluded a result so artists can relax a filter without guessing.
+
+If asked how it works, the server converts the idea into search terms through the configured model. The browser applies the filters to video metadata. Gemini clip analysis is a separate optional step for a selected public video.

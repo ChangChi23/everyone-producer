@@ -1,0 +1,13 @@
+.git
+.env*
+.dev.vars*
+*.pem
+node_modules
+dist
+.next
+.vinext
+.wrangler
+.sites-runtime
+*.tsbuildinfo
+coverage
+.DS_Store

@@ -30,16 +30,24 @@ The initial development history came from Sites. The checkpoint-preparation chan
 
 Verified on December 2 from a separate clean clone: dependency installation, 19 tests, typecheck, production build, development startup, production-preview startup, and clear missing-key responses all passed.
 
-Current limitation: YouTube and Gemini integration code exists, but a successful real-key end-to-end run is not yet recorded. Do not claim that a real beat has been analyzed. See docs/TESTING.md for verification evidence.
+The final README includes both Node and Podman instructions and documents `MODEL_URL` and its defaults. The checked-in configuration contains only placeholders. See [verification evidence](TESTING.md) for the December 4 clean-clone check and the earlier live Gemini check.
 
-## Later checkpoints — not completed by this draft
+## Checkpoint 3 — working project and outside feedback (December 4)
 
-- December 4: run from a fresh clone, demonstrate the actual promised workflow, capture screenshot/recording, obtain real outside feedback, create an issue and address it in a PR or reasoned reply.
-- December 9: present problem, working demo, tester feedback/change, and tradeoff/next step in about two minutes.
+**Working demo:** A fresh clone ran without API keys. In Demo Library, filtering by Travis Scott, 130–145 BPM, F# minor, and Synth returned one beat, AFTER HOURS. Its card showed 140 BPM and the demo's noncommercial-use terms. A saved beat remained searchable by its personal tag after a reload. The idea API displayed a setup message when no model credentials were available.
+
+**Screenshot:** Attach [hw6-working-demo.jpg](hw6-working-demo.jpg) in Blackboard. It shows the filters and the matching fictional demo track.
+
+**Outside feedback:** Pending an actual trial. Record the workflow the tester tried and their reaction, including what they expected if something was confusing. Add the GitHub issue and the fixing PR or reasoned reply to the form once they exist.
+
+## Checkpoint 4 — two-minute presentation (December 9)
+
+Use the [presentation notes](PRESENTATION.md). Fill in the outside feedback and response before presenting, start the demo before your turn, and paste the four-part notes and repository URL into Blackboard.
 
 ## Before clicking Submit
 
 - Confirm the repository URL opens for the instructor.
 - Verify required files are on main, not only an unmerged branch.
 - Copy the actual model label accurately; do not guess a version.
-- Submit both checkpoint forms separately and retain their confirmation.
+- Run the README from a new clone yourself for Checkpoint 3.
+- Submit each checkpoint form separately and include the repository URL in each one.
