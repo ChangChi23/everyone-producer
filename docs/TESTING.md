@@ -61,3 +61,11 @@ Verified from a new independent local clone of commit `d0aa0a4` (same source pus
 - Checked tracked files for common credential patterns and verified no real .env/.dev.vars files were tracked; no matches were found. Pattern scanning is not a guarantee against every kind of secret.
 
 This is a clean-clone reproducibility check, not an outside-human test. Live provider verification, genuine outside feedback and Blackboard submission remain pending. Only documentation changed after this check; application code and dependency inputs are unchanged.
+
+## Final workflow check — 2026-12-04
+
+- All 20 tests, TypeScript validation and the production build passed.
+- Browser check: switching to YouTube and searching `Chill Guitar` with no search key showed the setup message, a YouTube link carrying `Chill Guitar type beat`, and a direct route to the listening workspace.
+- The listening workspace accepted the public [Mellow beat video](https://www.youtube.com/watch?v=mR3mtS1NMoI) and initialized YouTube's embedded player. Requesting a 30-second analysis without a Gemini key displayed the configuration error.
+- A regression test requires a timestamped observation before a response can qualify as a listening analysis.
+- Hosted and local keys were missing at the time of the check. True in-app search results and model analysis remain to be verified with API credentials. No outside-user feedback has been recorded in this update.

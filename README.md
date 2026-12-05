@@ -52,7 +52,7 @@ Use the local URL printed by Wrangler. The optional Containerfile is not include
 
 In **演示曲库**, enter `Travis Scott`, set BPM to `130`–`145`, select `F# minor` and `Synth`, then click **寻找我的 Beat**. The fictional `AFTER HOURS` card is the only match. Open it to inspect the example licensing text, save it, and use **我的收藏** to add a tag such as `练习`.
 
-For real data, switch to **YouTube**, enter a reference artist/type, and search. The backend retrieves at most 50 candidates per request, reads their full descriptions, then the client applies metadata filters. A narrow filter can produce zero results even when other matching videos exist elsewhere on YouTube. Only press search to issue a request; changing a field does not consume quota.
+For real data, switch to **YouTube**, enter a reference artist/type, and search. The backend retrieves at most 50 candidates per request, reads their full descriptions, then the client applies metadata filters. A narrow filter can produce zero results even when other matching videos exist elsewhere on YouTube. Only press search to issue a request. When the in-app search is unavailable or returns no matches, open the same query on YouTube and paste a chosen video URL back into the listening workspace. The in-app filters do not apply to external results.
 
 ## Settings and limitations
 

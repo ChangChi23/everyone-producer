@@ -39,6 +39,7 @@ export const analysisSchema=z.object({
 export type BeatAnalysis=z.infer<typeof analysisSchema>;
 export function validateAnalysis(value:unknown,start:number,duration:number):BeatAnalysis {
  const data=analysisSchema.parse(value);
+ if(data.audioAccessible && data.observations.length === 0)throw new Error('No timestamped observations');
  if(!data.audioAccessible && (data.observations.length||data.fit.length||data.suggestions.length))throw new Error('No audio evidence');
  for(const o of data.observations){const [m,s]=o.timestamp.split(':').map(Number);const t=m*60+s;if(t<start||t>=start+duration)throw new Error('Timestamp outside requested clip');}
  return data;
