@@ -6,7 +6,7 @@ A creative workspace for independent artists.
 
 ## Current status
 
-The offline demo works without credentials. The YouTube and Gemini integrations are implemented, but no successful real-key end-to-end run has been recorded yet. Demo data and canned creative briefs are explicitly labeled. Tests with mocked provider responses do not prove music-analysis quality.
+The offline demo works without credentials. Real Gemini planning and clip analysis have been verified with private server credentials. Live in-app YouTube search still requires a YouTube Data API key for verification. Demo data and canned creative briefs are explicitly labeled. Tests with mocked provider responses do not prove music-analysis quality.
 
 ## Implemented features (live credentials still required)
 
@@ -20,7 +20,7 @@ The offline demo works without credentials. The YouTube and Gemini integrations 
 
 ## Prerequisites
 
-Node.js 22.13+ (a recent Node 22 release is recommended), npm, and a browser. For live search: a Google Cloud project with YouTube Data API v3 enabled and a restricted API key. No API key is needed for demo mode. Conversational planning and video understanding use Google Gemini via its documented Interactions API.
+Node.js 22.13+ (a recent Node 22 release is recommended), npm, and a browser. For live search: a Google Cloud project with YouTube Data API v3 enabled and a restricted API key. No API key is needed for demo mode. Conversational planning works with Gemini, llmman, or Ollama. Public-video analysis uses Gemini.
 
 ## Run locally without a container
 
@@ -31,7 +31,7 @@ npm run dev -- --host 127.0.0.1 --port 5173
 
 Open http://127.0.0.1:5173. If dependencies need repair, the bundled installer is `npm run install:ci`.
 
-To enable live search, copy the example file to `.dev.vars` and set your own key locally:
+For optional live features, copy the example configuration and follow [model setup](docs/AI-SETUP.md):
 
 ```sh
 cp .env.example .dev.vars
@@ -46,7 +46,18 @@ npm run build
 npm start
 ```
 
-Use the local URL printed by Wrangler. The optional Containerfile is not included in this MVP; use the commands above. Public hosting is not required by the assignment; the Sites preview is owner-private by default.
+Use the local URL printed by Wrangler.
+
+## Run with a container
+
+From the repository root, with Podman running:
+
+```sh
+podman build -t everyone-producer -f Containerfile .
+podman run --rm -p 127.0.0.1:8787:8787 everyone-producer
+```
+
+Open http://127.0.0.1:8787. This starts Demo Library mode without credentials. For local Ollama or llmman, use the native setup below so the app can reach the model on your machine.
 
 ## Example
 
@@ -61,7 +72,9 @@ For real data, switch to **YouTube**, enter a reference artist/type, and search.
 | `YOUTUBE_API_KEY` | unset | Server-only YouTube search credential |
 | `GEMINI_API_KEY` | unset | Server-only Gemini credential for planning and video analysis |
 | `GEMINI_MODEL` | `gemini-3.8-flash` | Model supporting public YouTube video inputs and structured output; verify availability in your account |
-| `MODEL_URL` | `https://generativelanguage.googleapis.com/v1beta/interactions` | Google Interactions endpoint; only this official endpoint is accepted so credentials cannot be forwarded elsewhere |
+| `MODEL_URL` | `https://generativelanguage.googleapis.com/v1beta/interactions` | Planning endpoint. Accepts Gemini Interactions, Ollama-style `/api/chat`, or a compatible `/chat/completions` address |
+| `MODEL_NAME` | unset | Model name on the optional text endpoint |
+| `MODEL_API_KEY` | unset | Optional bearer key for a separately configured HTTPS text endpoint |
 | Source | Demo | Fictional, labeled sample collection |
 | Filters | Unrestricted | Artist/type, 30–300 BPM input range, key, instrument, license, complete metadata |
 | Storage | Current browser | Favorites and personal tags in localStorage; no accounts or cross-device sync |
@@ -101,7 +114,7 @@ See `docs/AI-SETUP.md` for credential setup and verification. In the creative wo
 4. Enter your creative goal and select an interval. Click **Analyze This Clip**. Only this explicit action requests model analysis. No background mass analysis or hidden autoplay occurs.
 5. Compare timestamps and suggestions against the visible YouTube player. Unavailable audio produces no listening conclusions. Client cancellation stops waiting but cannot guarantee provider billing cancellation.
 
-Requests send your creative text and, for analysis, a canonical public YouTube URL to Google Gemini. `store:false` disables stored Interactions history; Google's API terms still govern processing. The app never fetches media files, extracts audio, downloads videos, or uploads private files. Restrict this prototype to owner-private access while using your own API quotas. Before wider publication, add account-level quotas and review service terms.
+Planning sends your creative text to the configured text provider. Clip analysis sends your brief and the canonical public YouTube URL to Gemini. `store:false` disables stored Interactions history; Google's API terms still govern processing. The app never fetches media files, extracts audio, downloads videos, or uploads private files. Restrict this prototype to owner-private access while using your own API quotas. Before wider publication, add account-level quotas and review service terms.
 
 Official implementation references verified 2026-11-20:
 - https://aistudio.google.com/docs/video-understanding#youtube
@@ -109,4 +122,4 @@ Official implementation references verified 2026-11-20:
 - https://aistudio.google.com/docs/structured-output
 - https://aistudio.google.com/docs/interactions-overview
 
-YouTube URL ingestion is a preview feature and may fail for particular videos or accounts. Model outputs are not calibrated measurements. Production end-to-end quality remains unverified until real credentials and representative beat links are supplied.
+YouTube URL ingestion is a preview feature and may fail for particular videos or accounts. Model outputs are not calibrated measurements. The documented Gemini clip check used a public guitar beat. Listening observations remain model-generated estimates.

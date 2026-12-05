@@ -22,3 +22,45 @@ test('HTTP validation rejects cross-origin posts and oversized bodies before mod
 test('listening advice requires at least one timestamped observation', () => {
   assert.throws(() => validateAnalysis({ ...analysis, observations: [] }, 30, 60), /No timestamped observations/);
 });
+
+test('Ollama and llmman chat wire works without credentials and validates the plan', async () => {
+  const settings = { MODEL_URL: 'http://127.0.0.1:17434/api/chat', MODEL_NAME: 'org/example:latest', GEMINI_API_KEY: 'gemini-only' };
+  const result = await makePlan(settings, [{ role: 'user', text: 'A mellow guitar beat' }], async (url, init) => {
+    const payload = JSON.parse(init.body);
+    assert.equal(String(url), settings.MODEL_URL);
+    assert.equal(payload.model, settings.MODEL_NAME);
+    assert.equal(payload.stream, false);
+    assert.equal(payload.format.type, 'object');
+    assert.equal(init.headers.has('Authorization'), false);
+    assert.equal(init.headers.has('x-goog-api-key'), false);
+    assert.equal(init.redirect, 'error');
+    return Response.json({ message: { content: JSON.stringify(plan) } });
+  });
+  assert.equal(result.model, settings.MODEL_NAME);
+  assert.equal(result.plan.filters.instrument, 'Guitar');
+});
+
+test('hosted Chat Completions uses its own bearer key and accepts fenced JSON', async () => {
+  const settings = { MODEL_URL: 'https://model.example/v1/chat/completions', MODEL_NAME: 'example', MODEL_API_KEY: 'hosted-only', GEMINI_API_KEY: 'gemini-only' };
+  const result = await makePlan(settings, [{ role: 'user', text: 'A mellow guitar beat' }], async (url, init) => {
+    assert.equal(String(url), settings.MODEL_URL);
+    assert.equal(init.headers.get('Authorization'), 'Bearer hosted-only');
+    assert.equal(init.headers.has('x-goog-api-key'), false);
+    return Response.json({ choices: [{ message: { content: '```json\n' + JSON.stringify(plan) + '\n```' } }] });
+  });
+  assert.equal(result.plan.filters.instrument, 'Guitar');
+});
+
+test('local planning never routes clip analysis or the Gemini key to the text server', async () => {
+  const settings = { ...env, MODEL_URL: 'http://localhost:11434/api/chat', MODEL_NAME: 'example', MODEL_API_KEY: 'text-only' };
+  await analyzeBeat(settings, { url: `https://youtu.be/${id}`, idea: 'A quiet verse', start: 30, duration: 60 }, async (url, init) => {
+    assert.equal(new URL(url).hostname, 'generativelanguage.googleapis.com');
+    assert.equal(new Headers(init.headers).get('Authorization'), null);
+    assert.equal(new Headers(init.headers).get('x-goog-api-key'), env.GEMINI_API_KEY);
+    return response(analysis);
+  });
+  await assert.rejects(
+    () => makePlan(settings, [{ role: 'user', text: 'A quiet verse' }], async () => { throw new Error('Must not call'); }),
+    error => error.status === 503 && /HTTPS/.test(error.message),
+  );
+});
