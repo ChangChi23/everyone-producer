@@ -1,5 +1,5 @@
 export type License = 'nonprofit' | 'commercial' | 'free' | 'paid' | 'unknown';
-export type Beat = { id: string; title: string; producer: string; artist: string; bpm: number | null; key: string | null; instruments: string[]; mood: string; license: License; evidence: string; description: string; demo?: boolean; thumbnail?: string; published?: string; };
+export type Beat = { id: string; title: string; producer: string; artist: string; bpm: number | null; key: string | null; instruments: string[]; mood: string; license: License; evidence: string; description: string; demo?: boolean; savedFromLink?: boolean; thumbnail?: string; published?: string; };
 export type Filters = { artist: string; min: string; max: string; key: string; instrument: string; license: string; complete: boolean; };
 export const licenses: Record<License, string> = { nonprofit: '免费非商业', commercial: '免费商业 · 有条件', free: '作者声明完全免费', paid: '需购买授权', unknown: '授权未确认' };
 export const demoBeats: Beat[] = [

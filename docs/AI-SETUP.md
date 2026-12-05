@@ -7,7 +7,7 @@ The interface and server integrations are implemented. Real search/listening can
 1. Obtain a Gemini API key from Google AI Studio for your own project. Check model access, region availability, current terms and quota in that account. Current official reference: https://aistudio.google.com/docs/api-key
 2. Enable YouTube Data API v3 in your Google Cloud project and create a suitably restricted API key for search. Reference: https://developers.google.com/youtube/v3/getting-started
 3. Run `cp .env.example .dev.vars` in this directory. Edit `.dev.vars` locally and replace the two placeholders. This file is ignored by Git.
-4. Keep `MODEL_URL` set to the official endpoint. Set `GEMINI_MODEL` to an available model supporting YouTube URL input and structured outputs (the documented default is `gemini-4-hydrogen`). The adapter speaks Gemini Interactions, not generic OpenAI-compatible or Ollama protocols.
+4. Keep `MODEL_URL` set to the official endpoint. Set `GEMINI_MODEL` to an available model supporting YouTube URL input and structured outputs (the documented default is `gemini-3.8-flash`). The adapter speaks Gemini Interactions, not generic OpenAI-compatible or Ollama protocols.
 5. Restart `npm run dev -- --host 127.0.0.1 --port 5173`. Connection badges show whether keys are configured; this does not prove a provider has accepted a key.
 6. Test a short text idea first. Then test a public beat you can independently listen to, with a 30-second clip. Compare every claimed observation against the original player.
 

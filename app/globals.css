@@ -13,3 +13,28 @@ textarea{width:100%;font:inherit;font-size:16px;line-height:1.8;resize:vertical;
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 
 .search-continuation{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}.search-continuation p{flex-basis:100%;margin:2px 0 0;color:#b9aeb7;font-size:14px}
+
+.editable-search {
+  padding: 12px;
+  background: #20151d;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+}
+.editable-search label, .link-bookmark label { display: block; font-size: 14px; }
+.editable-search input, .link-bookmark input { margin-top: 6px; }
+.editable-search-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
+.editable-search-actions .brief-search-action { font-size: 14px; }
+.edit-search-reset { font-size: 14px; color: var(--muted); }
+.link-bookmark {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: flex-end;
+  padding: 12px;
+  margin-bottom: 16px;
+  background: #20151d;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+}
+.link-bookmark label { flex: 1 1 180px; }
+.link-bookmark p { display: flex; align-items: center; gap: 8px; color: #aad2b9; font-size: 14px; margin: 0; }
